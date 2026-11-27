@@ -14,12 +14,15 @@ secondary_depth = 100;
 secondary_height = 20;
 // Total number of secondary devices, stacked vertically.
 secondary_count = 1; // [1:1:10]
-// Printed divider width between tolerance-expanded device openings (mm).
-device_separation = 6;
+// Extra divider width beyond one shared case wall (mm); zero shares one wall.
+device_separation = 0;
 
 /* [Front cover] */
 // Integral honeycomb front; devices insert from the rear.
 front_cover = false;
+primary_front_cover = front_cover;
+// Applies to every secondary clone.
+secondary_front_cover = front_cover;
 // Hexagon diameter measured vertex to vertex (mm).
 front_cover_hex_diameter = 8;
 front_cover_web_thickness = 1.5;
@@ -66,14 +69,18 @@ module switch_mount(switch_width, switch_height, switch_depth) {
     chassis_width = min(switch_width + (2 * case_thickness), (rack_width == 152.4) ? 120.65 : 221.5);
     corner_radius = 4.0;
     chassis_edge_radius = 2.0;
-    open_front = front_plate_hole && !front_cover;
+    open_front = front_plate_hole && !primary_front_cover;
+    secondary_open_front = front_plate_hole && !secondary_front_cover;
+    secondary_z_offset = secondary_open_front ? 0 : front_plate_thickness;
+    divider_width = case_thickness + device_separation;
+    any_cover = primary_front_cover || (secondary_enabled && secondary_front_cover);
     usable_width = (rack_width == 152.4) ? 120.65 : 221.5;
     secondary_cutout_w = secondary_width + 2*tolerance;
     secondary_cutout_h = secondary_height + 2*tolerance;
     stack_height = secondary_count*secondary_cutout_h + (secondary_count-1)*case_thickness;
-    combined_width = switch_width + 2*tolerance + device_separation + secondary_cutout_w;
+    combined_width = switch_width + 2*tolerance + divider_width + secondary_cutout_w;
     primary_x = (rack_width-combined_width)/2;
-    secondary_x = primary_x + switch_width + 2*tolerance + device_separation;
+    secondary_x = primary_x + switch_width + 2*tolerance + divider_width;
 
     assert(switch_width > 0 && switch_height > 0 && switch_depth > 0,
         "Primary device dimensions must be positive.");
@@ -84,18 +91,18 @@ module switch_mount(switch_width, switch_height, switch_depth) {
         "Secondary device dimensions must be positive.");
     assert(!secondary_enabled || (secondary_count >= 1 && secondary_count == floor(secondary_count)),
         "Secondary count must be a positive integer.");
-    assert(!secondary_enabled || device_separation >= case_thickness,
-        "Device separation must be at least case_thickness.");
+    assert(!secondary_enabled || device_separation >= 0,
+        "Device separation cannot be negative; zero shares one case wall.");
     assert(!secondary_enabled || combined_width + 2*case_thickness <= usable_width,
         "Devices, divider and outer walls do not fit between the rack rails.");
     assert(!secondary_enabled || max(switch_height+2*tolerance, stack_height)+2*case_thickness <= height,
         "Devices, stacked shelves and outer walls exceed rack height.");
-    assert(!front_cover || (front_cover_hex_diameter > 0 && front_cover_web_thickness > 0 && front_cover_border > 0),
+    assert(!any_cover || (front_cover_hex_diameter > 0 && front_cover_web_thickness > 0 && front_cover_border > 0),
         "Cover hex diameter, web thickness and border must be positive.");
-    assert(!(secondary_enabled || front_cover) ||
+    assert(!(secondary_enabled || primary_front_cover) ||
         (switch_depth >= front_plate_thickness && (!secondary_enabled || secondary_depth >= front_plate_thickness)),
         "Device depth must be at least front_plate_thickness.");
-    assert(!front_cover || secondary_enabled ||
+    assert(!primary_front_cover || secondary_enabled ||
         (switch_width+2*tolerance+2*case_thickness <= usable_width &&
          switch_height+2*tolerance+2*case_thickness <= height),
         "Covered device and outer walls must fit inside the rack.");
@@ -207,35 +214,42 @@ module switch_mount(switch_width, switch_height, switch_depth) {
         }
     }
 
-    module cover_holes(x, y, w, h) {
-        r = front_cover_hex_diameter/2;
-        grid_r = r + front_cover_web_thickness/sqrt(3);
+    module honeycomb(w, h, depth, diameter, web, border, require_fit=false) {
+        r = diameter/2;
+        grid_r = r + web/sqrt(3);
         pitch_x = 1.5*grid_r;
         pitch_y = sqrt(3)*grid_r;
-        assert(w >= 2*(front_cover_border+r) &&
-               h >= 2*front_cover_border+sqrt(3)*r,
+        assert(!require_fit || (w >= 2*(border+r) &&
+               h >= 2*border+sqrt(3)*r),
             "Cover hexagon and border do not fit a device opening.");
         for (i = [-ceil(w/pitch_x):ceil(w/pitch_x)],
              j = [-ceil(h/pitch_y):ceil(h/pitch_y)]) {
             cx = i*pitch_x;
             cy = (j + (abs(i)%2)/2)*pitch_y;
-            if (abs(cx)+r <= w/2-front_cover_border &&
-                abs(cy)+sqrt(3)*r/2 <= h/2-front_cover_border)
-                translate([x+w/2+cx, y+h/2+cy, -0.01])
-                    cylinder(h=front_plate_thickness+0.02, r=r, $fn=6);
+            if (abs(cx)+r <= w/2-border &&
+                abs(cy)+sqrt(3)*r/2 <= h/2-border)
+                translate([w/2+cx, h/2+cy, -0.01])
+                    cylinder(h=depth+0.02, r=r, $fn=6);
         }
     }
 
-    module device_cutout(x, y, w, h, depth) {
-        z_start = open_front ? (front_lip ? 0.6 : -0.01) : front_plate_thickness;
+    module cover_holes(x, y, w, h) {
+        translate([x, y, 0])
+            honeycomb(w, h, front_plate_thickness, front_cover_hex_diameter,
+                      front_cover_web_thickness, front_cover_border, true);
+    }
+
+    module device_cutout(x, y, w, h, depth, covered) {
+        opened = front_plate_hole && !covered;
+        z_start = opened ? (front_lip ? 0.6 : -0.01) : front_plate_thickness;
         translate([x, y, z_start])
             cube([w, h, depth+zip_tie_cutout_depth+front_plate_thickness]);
-        if (open_front && front_lip) {
+        if (opened && front_lip) {
             assert(w > 2.4 && h > 2.4, "Device opening is too small for the front lip.");
             translate([x+1.2, y+1.2, -0.01])
                 cube([w-2.4, h-2.4, 0.62]);
         }
-        if (front_cover) cover_holes(x, y, w, h);
+        if (covered) cover_holes(x, y, w, h);
     }
 
     module secondary_body() {
@@ -247,40 +261,40 @@ module switch_mount(switch_width, switch_height, switch_depth) {
                   switch_depth+solid_z_offset+zip_tie_cutout_depth-front_plate_thickness]);
         translate([secondary_x-case_thickness, (height-stack_height)/2-case_thickness, front_plate_thickness])
             cube([secondary_cutout_w+2*case_thickness, stack_height+2*case_thickness,
-                  secondary_depth+solid_z_offset+zip_tie_cutout_depth-front_plate_thickness]);
-        if (device_separation > 2*case_thickness)
+                  secondary_depth+secondary_z_offset+zip_tie_cutout_depth-front_plate_thickness]);
+        if (divider_width > 2*case_thickness)
             translate([primary_x+cutout_w+case_thickness,
                        (height-max(cutout_h, stack_height))/2-case_thickness,
                        front_plate_thickness])
-                cube([device_separation-2*case_thickness,
+                cube([divider_width-2*case_thickness,
                       max(cutout_h, stack_height)+2*case_thickness,
-                      min(switch_depth, secondary_depth)+solid_z_offset+zip_tie_cutout_depth-front_plate_thickness]);
+                      min(switch_depth+solid_z_offset, secondary_depth+secondary_z_offset)+zip_tie_cutout_depth-front_plate_thickness]);
     }
 
-    module device_zip_ties(x, y, w, h, depth) {
+    module device_zip_ties(x, y, w, h, depth, z_offset) {
         for (i = [1:zip_tie_hole_count])
-            translate([x+w*i/(zip_tie_hole_count+1), y-case_thickness-0.01, depth+solid_z_offset])
+            translate([x+w*i/(zip_tie_hole_count+1), y-case_thickness-0.01, depth+z_offset])
                 cube([zip_tie_hole_width, h+2*case_thickness+0.02, zip_tie_hole_length]);
     }
 
-    module device_wire_holes(x, y, w, h, depth) {
+    module device_wire_holes(x, y, w, h, depth, z_offset) {
         assert(wire_diameter > 0, "Wire diameter must be positive.");
         for (cx = [x-wire_diameter/5, x+w+wire_diameter/5])
             translate([cx, y+h/2, -0.01])
-                cylinder(h=depth+solid_z_offset+zip_tie_cutout_depth+0.02, d=wire_diameter);
+                cylinder(h=depth+z_offset+zip_tie_cutout_depth+0.02, d=wire_diameter);
     }
 
     module secondary_cutouts() {
-        device_cutout(primary_x, cutout_y, cutout_w, cutout_h, switch_depth);
-        device_zip_ties(primary_x, cutout_y, cutout_w, cutout_h, switch_depth);
+        device_cutout(primary_x, cutout_y, cutout_w, cutout_h, switch_depth, primary_front_cover);
+        device_zip_ties(primary_x, cutout_y, cutout_w, cutout_h, switch_depth, solid_z_offset);
         if (front_wire_holes)
-            device_wire_holes(primary_x, cutout_y, cutout_w, cutout_h, switch_depth);
+            device_wire_holes(primary_x, cutout_y, cutout_w, cutout_h, switch_depth, solid_z_offset);
         for (i = [0:secondary_count-1]) {
             y = (height-stack_height)/2 + i*(secondary_cutout_h+case_thickness);
-            device_cutout(secondary_x, y, secondary_cutout_w, secondary_cutout_h, secondary_depth);
-            device_zip_ties(secondary_x, y, secondary_cutout_w, secondary_cutout_h, secondary_depth);
+            device_cutout(secondary_x, y, secondary_cutout_w, secondary_cutout_h, secondary_depth, secondary_front_cover);
+            device_zip_ties(secondary_x, y, secondary_cutout_w, secondary_cutout_h, secondary_depth, secondary_z_offset);
             if (front_wire_holes)
-                device_wire_holes(secondary_x, y, secondary_cutout_w, secondary_cutout_h, secondary_depth);
+                device_wire_holes(secondary_x, y, secondary_cutout_w, secondary_cutout_h, secondary_depth, secondary_z_offset);
         }
     }
 
@@ -578,11 +592,11 @@ module switch_mount(switch_width, switch_height, switch_depth) {
         }
     }
 
-    module secondary_vents(x, y, w, h, depth, outer_left) {
-        // Keep shared shelves and the divider solid; independent vent grids can leave islands.
+    module secondary_vents(x, y, w, h, depth, outer_left, z_offset) {
+        // Exterior grids stop at the divider and shelf joints.
         intersection() {
             air_holes(w, depth, h+2*case_thickness, w+2*case_thickness,
-                      x+w/2, y+h/2, solid_z_offset);
+                      x+w/2, y+h/2, z_offset);
             difference() {
                 translate([outer_left ? x-case_thickness-1 : x,
                            y-case_thickness-1, front_plate_thickness])
@@ -593,7 +607,29 @@ module switch_mount(switch_width, switch_height, switch_depth) {
         }
     }
 
-    if ((secondary_enabled || front_cover) && keystones) {
+    module shared_wall_vents() {
+        // Panel-local grids stay inside cavity footprints, preserving every supporting joint.
+        z_front = front_plate_thickness;
+        z_back = min(switch_depth+solid_z_offset, secondary_depth+secondary_z_offset);
+        for (i = [0:secondary_count-1]) {
+            y = (height-stack_height)/2 + i*(secondary_cutout_h+case_thickness);
+            bottom = max(cutout_y, y);
+            top = min(cutout_y+cutout_h, y+secondary_cutout_h);
+            divider_hex = min(12, top-bottom-4);
+            if (divider_hex >= 3 && z_back > z_front)
+                translate([primary_x+cutout_w, bottom, z_front])
+                    rotate([90, 0, 90])
+                        honeycomb(top-bottom, z_back-z_front, divider_width, divider_hex, 2, 2);
+            if (i < secondary_count-1)
+                translate([secondary_x, y+secondary_cutout_h+case_thickness,
+                           front_plate_thickness])
+                    rotate([90, 0, 0])
+                        honeycomb(secondary_cutout_w, secondary_depth+secondary_z_offset-front_plate_thickness,
+                                  case_thickness, 12, 2, 3);
+        }
+    }
+
+    if ((secondary_enabled || primary_front_cover) && keystones) {
         for (kx = [keystone_tx, rack_width-keystone_tx-keystone_outer_width],
              cavity = secondary_enabled ?
                 [[primary_x, cutout_y, cutout_w, cutout_h],
@@ -616,14 +652,15 @@ module switch_mount(switch_width, switch_height, switch_depth) {
                 if (secondary_enabled) {
                     secondary_cutouts();
                     if (air_holes) {
-                        secondary_vents(primary_x, cutout_y, cutout_w, cutout_h, switch_depth, true);
+                        secondary_vents(primary_x, cutout_y, cutout_w, cutout_h, switch_depth, true, solid_z_offset);
                         secondary_vents(secondary_x, (height-stack_height)/2,
-                                        secondary_cutout_w, stack_height, secondary_depth, false);
+                                        secondary_cutout_w, stack_height, secondary_depth, false, secondary_z_offset);
+                        shared_wall_vents();
                     }
                 } else {
                     switch_cutout();
                     zip_tie_features();
-                    if (front_cover) cover_holes(cutout_x, cutout_y, cutout_w, cutout_h);
+                    if (primary_front_cover) cover_holes(cutout_x, cutout_y, cutout_w, cutout_h);
                     if (front_wire_holes) power_wire_cutouts();
                     if (air_holes) air_holes();
                 }

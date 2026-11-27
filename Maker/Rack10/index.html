@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Generate printable rack mounts with a honeycomb front cover and stacked secondary devices using OpenSCAD in your browser.">
+  <meta name="description" content="Generate printable rack mounts with independent honeycomb front covers, shared ventilated walls and stacked secondary devices using OpenSCAD in your browser.">
   <title>Rack10 | Parametric rack generator</title>
   <link rel="stylesheet" href="./style.css">
   <script type="importmap">
@@ -21,9 +21,9 @@
       <form id="parameters">
         <div class="presets">
           <button type="button" id="reset" disabled>Original defaults</button>
-          <button type="button" id="example" disabled>Honeycomb + 2 stacked devices</button>
+          <button type="button" id="example" disabled>Shared wall + 2 stacked devices</button>
         </div>
-        <p class="hint">The secondary device sits beside the primary. Copy count includes the first secondary device; copies stack vertically with one shared wall. Separation is the printed divider width, not an empty gap.</p>
+        <p class="hint">The secondary device sits beside the primary. Copy count includes the first secondary device; copies stack vertically with one shared wall. Separation adds spacing beyond one wall thickness: set it to 0 for a single shared wall. Air holes perforate the internal divider and stacked shelves too.</p>
         <div id="controls"></div>
         <div class="actions">
           <button type="submit" id="generate" disabled>Generate model</button>
@@ -44,7 +44,7 @@
           <button id="download-source" disabled>Download configured SCAD</button>
         </div>
         <p class="hint">The preview and STL use the same fully rendered OpenSCAD geometry. Rendering runs locally in a worker; no device dimensions are uploaded. First use downloads the WebAssembly engine (about 14 MB). Complex honeycomb patterns can take a minute.</p>
-        <p class="hint">The front cover is integral and honeycomb-perforated; insert devices from the rear. It overrides the front opening and retention lip. Check fit, cooling and printer tolerances before printing.</p>
+        <p class="hint">Enable the honeycomb front cover independently for each device. The secondary checkbox covers all its stacked copies. Covered devices insert from the rear; their covers override the front opening and retention lip. Check fit, cooling and printer tolerances before printing.</p>
         <details><summary>OpenSCAD render log</summary><pre id="log"></pre></details>
       </div>
     </section>
@@ -54,7 +54,7 @@
     <span id="revision"></span> /
     <a href="./THIRD-PARTY-NOTICES.txt">Licenses &amp; source attribution</a>
   </footer>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=2"></script>
   <script>
     window.addEventListener('error', event => {
       document.getElementById('status').textContent = 'Generator error: ' + event.message + '. Check your network connection and reload.';

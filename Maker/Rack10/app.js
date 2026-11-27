@@ -63,7 +63,7 @@ function buildControls() {
     legend.textContent = group.name || 'Rack & primary device';
     fieldset.append(legend);
     for (const param of group.params) {
-      if (param.hidden) continue;
+      if (param.hidden || param.name === 'front_cover') continue;
       const label = document.createElement('label');
       label.className = 'field';
       const title = document.createElement('span');
@@ -176,15 +176,17 @@ $('example').addEventListener('click', () => {
   setValues({
     rack_height: 2, component_width: 100, component_height: 28.3, case_thickness: 3,
     secondary_enabled: true, secondary_width: 60, secondary_height: 20,
-    secondary_count: 2, device_separation: 6, front_cover: true,
+    secondary_count: 2, device_separation: 0,
+    primary_front_cover: true, secondary_front_cover: true,
   });
   generate();
 });
 
 try {
-  const responses = await Promise.all([
-    fetch('./10InchRackGenerator.scad'), fetch('./source.json'), fetch('./MODEL-LICENSE'),
-  ]);
+  const responses = await Promise.all(
+    ['./10InchRackGenerator.scad', './source.json', './MODEL-LICENSE']
+      .map(url => fetch(url, { cache: 'no-cache' })),
+  );
   for (const response of responses) if (!response.ok) throw new Error(`Could not load model metadata: HTTP ${response.status}`);
   source = await responses[0].text();
   provenance = await responses[1].json();
@@ -192,6 +194,24 @@ try {
   $('source-link').href = provenance.source;
   $('revision').textContent = ` / ${provenance.commit.slice(0, 12)}`;
   schema = parseCustomizer(source);
+  // OpenSCAD's legacy-cover fallback defaults are expressions, not Customizer literals.
+  const coverGroup = { name: 'Device front covers', hidden: false, params: [] };
+  for (const [name, description] of [
+    ['primary_front_cover', 'Honeycomb front cover for the primary device.'],
+    ['secondary_front_cover', 'Honeycomb front cover for every copy of the secondary device.'],
+  ]) {
+    if (!new RegExp(`^\\s*${name}\\s*=`, 'm').test(source)) {
+      throw new Error(`The model is missing the ${name} parameter.`);
+    }
+    let param = schema.params.find(item => item.name === name);
+    if (!param) {
+      param = { name, type: 'boolean', default: false, description };
+      schema.params.push(param);
+    }
+    for (const group of schema.groups) group.params = group.params.filter(item => item.name !== name);
+    coverGroup.params.push(param);
+  }
+  schema.groups.splice(1, 0, coverGroup);
   buildControls();
   viewer = new Viewer({ canvas: $('preview'), bedSize: 300, backgroundColor: 0x101719 });
   for (const id of ['generate', 'reset', 'example', 'download-source']) $(id).disabled = false;
