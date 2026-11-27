@@ -1,0 +1,21 @@
+Rack10 attribution and source
+
+The model is an unmodified snapshot of the MIT-licensed
+[CedricGuillemet/10-Inch-Rack-OpenSCAD](https://github.com/CedricGuillemet/10-Inch-Rack-OpenSCAD)
+fork. `source.json` identifies the exact commit and file. The model's complete
+license is included in `MODEL-LICENSE`. Downloading configured SCAD changes only
+the top-level parameter values; it does not reimplement the geometry.
+
+The page loads these pinned, unmodified dependencies from jsDelivr:
+
+| Dependency | Version | License and corresponding source |
+| --- | --- | --- |
+| openscad-customizer-web | 0.3.0 | [MIT, source and license](https://github.com/TheFehr/openscad-customizer-web/tree/v0.3.0) |
+| Three.js | 0.167.0 | [MIT, source and license](https://github.com/mrdoob/three.js/tree/r167) |
+| openscad-wasm | 0.0.4 | [GPL-2.0 package](https://www.npmjs.com/package/openscad-wasm/v/0.0.4), [GPL license text](https://github.com/openscad/openscad-wasm/blob/main/COPYING), [WASM build source](https://github.com/openscad/openscad-wasm), [OpenSCAD source and dependency licenses](https://github.com/openscad/openscad) |
+
+These libraries and the WebAssembly binary are fetched directly from the CDN,
+not bundled into this site's JavaScript or redistributed by this repository.
+Dependency licenses and source are linked above. OpenSCAD runs in an isolated Web Worker,
+not a server. Generated STL files contain model geometry in original millimeter
+coordinates (the viewer's camera transform is not applied to exported files).

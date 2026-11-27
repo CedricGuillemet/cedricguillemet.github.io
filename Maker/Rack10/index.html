@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Generate printable rack mounts with a honeycomb front cover and stacked secondary devices using OpenSCAD in your browser.">
+  <title>Rack10 | Parametric rack generator</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.167.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.167.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <header>
+    <a href="/">Cedric Guillemet / Maker</a>
+    <h1>Rack<span>10</span></h1>
+    <p>A rack mount that fits your hardware. Model in millimeters, print your way.</p>
+  </header>
+  <main>
+    <aside>
+      <form id="parameters">
+        <div class="presets">
+          <button type="button" id="reset" disabled>Original defaults</button>
+          <button type="button" id="example" disabled>Honeycomb + 2 stacked devices</button>
+        </div>
+        <p class="hint">The secondary device sits beside the primary. Copy count includes the first secondary device; copies stack vertically with one shared wall. Separation is the printed divider width, not an empty gap.</p>
+        <div id="controls"></div>
+        <div class="actions">
+          <button type="submit" id="generate" disabled>Generate model</button>
+          <button type="button" id="cancel" disabled>Cancel</button>
+        </div>
+      </form>
+    </aside>
+    <section class="preview" aria-label="3D model preview">
+      <div class="toolbar">
+        <strong>3D preview</strong>
+        <span>Drag to orbit / scroll to zoom / right-drag to pan</span>
+      </div>
+      <canvas id="preview" aria-label="Interactive 3D rack mount"></canvas>
+      <div class="output">
+        <p id="status" role="status" aria-live="polite">Loading the generator...</p>
+        <div class="downloads">
+          <button id="download" disabled>Download STL</button>
+          <button id="download-source" disabled>Download configured SCAD</button>
+        </div>
+        <p class="hint">The preview and STL use the same fully rendered OpenSCAD geometry. Rendering runs locally in a worker; no device dimensions are uploaded. First use downloads the WebAssembly engine (about 14 MB). Complex honeycomb patterns can take a minute.</p>
+        <p class="hint">The front cover is integral and honeycomb-perforated; insert devices from the rear. It overrides the front opening and retention lip. Check fit, cooling and printer tolerances before printing.</p>
+        <details><summary>OpenSCAD render log</summary><pre id="log"></pre></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a id="source-link" href="https://github.com/CedricGuillemet/10-Inch-Rack-OpenSCAD">Geometry source</a>
+    <span id="revision"></span> /
+    <a href="./THIRD-PARTY-NOTICES.txt">Licenses &amp; source attribution</a>
+  </footer>
+  <script type="module" src="./app.js"></script>
+  <script>
+    window.addEventListener('error', event => {
+      document.getElementById('status').textContent = 'Generator error: ' + event.message + '. Check your network connection and reload.';
+    });
+    window.addEventListener('unhandledrejection', event => {
+      document.getElementById('status').textContent = 'Generator error: ' + event.reason + '. Check your network connection and reload.';
+    });
+  </script>
+</body>
+</html>
