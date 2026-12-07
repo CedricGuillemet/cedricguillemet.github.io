@@ -1,0 +1,30 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "plasma",
+        "type_version": 1,
+        "params": {
+          "phase": 0.31,
+          "scale": 9,
+          "seed": 23,
+          "warp": 1.15,
+          "width": 0.31
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

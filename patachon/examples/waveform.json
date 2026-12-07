@@ -1,0 +1,36 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "waveform",
+        "type_version": 1,
+        "params": {
+          "alignment": "Centered",
+          "fill": 0.8500000238418579,
+          "frequency": 2,
+          "maximum": 0.89,
+          "minimum": 0.05999999865889549,
+          "phase": 0.25,
+          "roughness": 0.16,
+          "samples": 32,
+          "seed": 32,
+          "source": "Cosine",
+          "stamp": "Ellipse"
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

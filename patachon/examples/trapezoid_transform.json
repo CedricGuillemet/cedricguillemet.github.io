@@ -1,0 +1,65 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "checker",
+        "type_version": 1,
+        "params": {
+          "color_a": [
+            0.03500000014901161,
+            0.03500000014901161,
+            0.03500000014901161,
+            1.0
+          ],
+          "color_b": [
+            0.9200000166893005,
+            0.9200000166893005,
+            0.9200000166893005,
+            1.0
+          ],
+          "columns": 8,
+          "rows": 8
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "trapezoid_transform",
+        "type_version": 1,
+        "params": {
+          "background": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bottom": 0.94,
+          "filter": "Bilinear",
+          "top": 0.42
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

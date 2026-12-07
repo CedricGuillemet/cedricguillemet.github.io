@@ -1,0 +1,94 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "brick",
+        "type_version": 1,
+        "params": {
+          "bevel": 0.24,
+          "columns": 4.0,
+          "mortar": 0.07999999821186066,
+          "pattern": "Staggered",
+          "rows": 8.0
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "normalize",
+        "type_version": 1,
+        "params": {
+          "strength": 8.0
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      },
+      "3": {
+        "id": 3,
+        "type": "curvature_smooth",
+        "type_version": 1,
+        "params": {
+          "format": "OpenGL",
+          "radius": 3,
+          "strength": 12
+        },
+        "inputs": {
+          "normal": {
+            "node": 2,
+            "port": "out"
+          }
+        },
+        "position": [
+          472.0,
+          20.0
+        ]
+      },
+      "4": {
+        "id": 4,
+        "type": "curvature_mask",
+        "type_version": 1,
+        "params": {
+          "breakup": 0.85,
+          "concave": 0.5,
+          "concave_softness": 0.15000000596046448,
+          "concave_threshold": 0.1599999964237213,
+          "convex": 1.0,
+          "convex_softness": 0.15000000596046448,
+          "convex_threshold": 0.1599999964237213,
+          "scale": 21,
+          "seed": 57
+        },
+        "inputs": {
+          "curvature": {
+            "node": 3,
+            "port": "curvature"
+          }
+        },
+        "position": [
+          708.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 4,
+    "port": "out"
+  }
+}

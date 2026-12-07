@@ -1,0 +1,26 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "metal_reflectance",
+        "type_version": 1,
+        "params": {
+          "metal": "Gold"
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

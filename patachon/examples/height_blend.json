@@ -1,0 +1,72 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "brick",
+        "type_version": 1,
+        "params": {
+          "bevel": 0.12,
+          "columns": 4.0,
+          "mortar": 0.13,
+          "pattern": "Staggered",
+          "rows": 8.0
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "radial_gradient",
+        "type_version": 1,
+        "params": {
+          "angle": 0.0,
+          "falloff": 1.0,
+          "mode": "Radial",
+          "radius": 0.68,
+          "x": 0.5,
+          "y": 0.5
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          235.0
+        ]
+      },
+      "3": {
+        "id": 3,
+        "type": "height_blend",
+        "type_version": 1,
+        "params": {
+          "offset": 0.13,
+          "opacity": 1.0,
+          "softness": 0.22
+        },
+        "inputs": {
+          "bottom": {
+            "node": 1,
+            "port": "out"
+          },
+          "top": {
+            "node": 2,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 3,
+    "port": "height"
+  }
+}

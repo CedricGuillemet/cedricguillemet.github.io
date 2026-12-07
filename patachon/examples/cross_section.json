@@ -1,0 +1,53 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "noise",
+        "type_version": 1,
+        "params": {
+          "noise": "Perlin",
+          "octaves": 4.0,
+          "scale": 5,
+          "seed": 0.0
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "cross_section",
+        "type_version": 1,
+        "params": {
+          "axis": "Horizontal",
+          "offset": 0.0,
+          "position": 0.5,
+          "scale": 1.0,
+          "segments": 0.0,
+          "style": "Line",
+          "thickness": 3
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

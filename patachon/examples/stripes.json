@@ -1,0 +1,29 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "stripes",
+        "type_version": 1,
+        "params": {
+          "angle": 35,
+          "duty": 0.3,
+          "frequency": 12,
+          "phase": 0.15
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

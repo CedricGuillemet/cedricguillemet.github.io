@@ -1,0 +1,30 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "file",
+        "type_version": 1,
+        "params": {
+          "color_space": "sRGB",
+          "fit": "Stretch",
+          "path": "assets/file-example.png",
+          "scroll_x": 0.5,
+          "scroll_y": 0.5
+        },
+        "inputs": {},
+        "position": [
+          510.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "scratches",
+        "type_version": 1,
+        "params": {
+          "angle": 35,
+          "curve": 0.12,
+          "density": 0.800000011920929,
+          "length": 0.8999999761581421,
+          "scale": 13,
+          "seed": 71,
+          "spread": 15.0,
+          "width": 0.05
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

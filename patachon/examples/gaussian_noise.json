@@ -1,0 +1,28 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "gaussian_noise",
+        "type_version": 1,
+        "params": {
+          "deviation": 0.28,
+          "scale": 13,
+          "seed": 11
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

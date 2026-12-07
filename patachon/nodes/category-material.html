@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Material — Patachon</title><style>
+:root { color-scheme: dark light; }
+body { margin: 0; background: #10151b; color: #e4eaf0;
+       font: 16px/1.6 system-ui, sans-serif; }
+header { padding: 14px max(24px, calc((100% - 1100px)/2)); background: #1b2530;
+         position: sticky; top: 0; border-bottom: 1px solid #334353; }
+header a { margin-right: 24px; }
+main { max-width: 1100px; margin: 32px auto; padding: 0 24px 48px; overflow-wrap: anywhere; }
+a { color: #8ac5ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.25; scroll-margin-top: 80px; }
+img { max-width: 100%; height: auto; border-radius: 4px; }
+.node-thumbnail { width: 48px; height: 48px; vertical-align: middle; object-fit: contain; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { padding: 10px 12px; text-align: left; border: 1px solid #334353; }
+th { background: #1b2530; white-space: nowrap; }
+td:has(.node-thumbnail) { width: 48px; }
+tr:nth-child(even) { background: #151e27; }
+pre, code { background: #1b2530; font-size: 0.9em; border-radius: 4px; }
+code { padding: 2px 5px; }
+pre { padding: 16px; overflow-x: auto; }
+pre code { padding: 0; }
+blockquote { border-left: 3px solid #617991; margin-left: 0; padding-left: 20px; }
+@media (max-width: 650px) {
+  main { padding: 0 12px 32px; }
+  th, td { padding: 6px; }
+  header a { margin-right: 12px; }
+}
+</style></head><body><header><a href="../index.html">Home</a> <a href="index.html">Node library</a> <a href="../guide.html">Guide</a></header><main><h1 id="material">Material</h1>
+<p><a href="index.html">All built-in nodes</a></p>
+<table>
+<thead>
+<tr>
+<th>Thumbnail</th>
+<th>Node</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ao_cancellation.html"><img src="images/ao_cancellation-thumb.png" alt="AO Cancellation" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="ao_cancellation.html">AO Cancellation</a></td>
+<td><a href="../examples/ao_cancellation.json">JSON</a> · <a href="images/ao_cancellation-graph.png">Graph</a> · <a href="images/ao_cancellation-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="ambient_occlusion.html"><img src="images/ambient_occlusion-thumb.png" alt="Ambient Occlusion" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="ambient_occlusion.html">Ambient Occlusion</a></td>
+<td><a href="../examples/ambient_occlusion.json">JSON</a> · <a href="images/ambient_occlusion-graph.png">Graph</a> · <a href="images/ambient_occlusion-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="bevel.html"><img src="images/bevel-thumb.png" alt="Bevel" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="bevel.html">Bevel</a></td>
+<td><a href="../examples/bevel.json">JSON</a> · <a href="images/bevel-graph.png">Graph</a> · <a href="images/bevel-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="curvature.html"><img src="images/curvature-thumb.png" alt="Curvature" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="curvature.html">Curvature</a></td>
+<td><a href="../examples/curvature.json">JSON</a> · <a href="images/curvature-graph.png">Graph</a> · <a href="images/curvature-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="curvature_mask.html"><img src="images/curvature_mask-thumb.png" alt="Curvature Mask" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="curvature_mask.html">Curvature Mask</a></td>
+<td><a href="../examples/curvature_mask.json">JSON</a> · <a href="images/curvature_mask-graph.png">Graph</a> · <a href="images/curvature_mask-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="curvature_smooth.html"><img src="images/curvature_smooth-thumb.png" alt="Curvature Smooth" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="curvature_smooth.html">Curvature Smooth</a></td>
+<td><a href="../examples/curvature_smooth.json">JSON</a> · <a href="images/curvature_smooth-graph.png">Graph</a> · <a href="images/curvature_smooth-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="dielectric_f0.html"><img src="images/dielectric_f0-thumb.png" alt="Dielectric F0" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="dielectric_f0.html">Dielectric F0</a></td>
+<td><a href="../examples/dielectric_f0.json">JSON</a> · <a href="images/dielectric_f0-graph.png">Graph</a> · <a href="images/dielectric_f0-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="deposition_mask.html"><img src="images/deposition_mask-thumb.png" alt="Dirt and Dust Mask" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="deposition_mask.html">Dirt and Dust Mask</a></td>
+<td><a href="../examples/deposition_mask.json">JSON</a> · <a href="images/deposition_mask-graph.png">Graph</a> · <a href="images/deposition_mask-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="normal_facing.html"><img src="images/normal_facing-thumb.png" alt="Facing Normal" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="normal_facing.html">Facing Normal</a></td>
+<td><a href="../examples/normal_facing.json">JSON</a> · <a href="images/normal_facing-graph.png">Graph</a> · <a href="images/normal_facing-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="height_blend.html"><img src="images/height_blend-thumb.png" alt="Height Blend" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="height_blend.html">Height Blend</a></td>
+<td><a href="../examples/height_blend.json">JSON</a> · <a href="images/height_blend-graph.png">Graph</a> · <a href="images/height_blend-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="height_normal_blend.html"><img src="images/height_normal_blend-thumb.png" alt="Height Normal Blend" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="height_normal_blend.html">Height Normal Blend</a></td>
+<td><a href="../examples/height_normal_blend.json">JSON</a> · <a href="images/height_normal_blend-graph.png">Graph</a> · <a href="images/height_normal_blend-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="height_shadows.html"><img src="images/height_shadows-thumb.png" alt="Height Shadows" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="height_shadows.html">Height Shadows</a></td>
+<td><a href="../examples/height_shadows.json">JSON</a> · <a href="images/height_shadows-graph.png">Graph</a> · <a href="images/height_shadows-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="height_visibility.html"><img src="images/height_visibility-thumb.png" alt="Height Visibility" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="height_visibility.html">Height Visibility</a></td>
+<td><a href="../examples/height_visibility.json">JSON</a> · <a href="images/height_visibility-graph.png">Graph</a> · <a href="images/height_visibility-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="normal_world.html"><img src="images/normal_world-thumb.png" alt="Height to Normal (World Units)" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="normal_world.html">Height to Normal (World Units)</a></td>
+<td><a href="../examples/normal_world.json">JSON</a> · <a href="images/normal_world-graph.png">Graph</a> · <a href="images/normal_world-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="material_blend.html"><img src="images/material_blend-thumb.png" alt="Material Blend" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="material_blend.html">Material Blend</a></td>
+<td><a href="../examples/material_blend.json">JSON</a> · <a href="images/material_blend-graph.png">Graph</a> · <a href="images/material_blend-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="material_channels.html"><img src="images/material_channels-thumb.png" alt="Material Channels" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="material_channels.html">Material Channels</a></td>
+<td><a href="../examples/material_channels.json">JSON</a> · <a href="images/material_channels-graph.png">Graph</a> · <a href="images/material_channels-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="material_selector.html"><img src="images/material_selector-thumb.png" alt="Material Selector" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="material_selector.html">Material Selector</a></td>
+<td><a href="../examples/material_selector.json">JSON</a> · <a href="images/material_selector-graph.png">Graph</a> · <a href="images/material_selector-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="material_transform.html"><img src="images/material_transform-thumb.png" alt="Material Transform" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="material_transform.html">Material Transform</a></td>
+<td><a href="../examples/material_transform.json">JSON</a> · <a href="images/material_transform-graph.png">Graph</a> · <a href="images/material_transform-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="metal_reflectance.html"><img src="images/metal_reflectance-thumb.png" alt="Metal Reflectance" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="metal_reflectance.html">Metal Reflectance</a></td>
+<td><a href="../examples/metal_reflectance.json">JSON</a> · <a href="images/metal_reflectance-graph.png">Graph</a> · <a href="images/metal_reflectance-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="normal_adjust.html"><img src="images/normal_adjust-thumb.png" alt="Normal Adjust" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="normal_adjust.html">Normal Adjust</a></td>
+<td><a href="../examples/normal_adjust.json">JSON</a> · <a href="images/normal_adjust-graph.png">Graph</a> · <a href="images/normal_adjust-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="normal_combine.html"><img src="images/normal_combine-thumb.png" alt="Normal Combine" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="normal_combine.html">Normal Combine</a></td>
+<td><a href="../examples/normal_combine.json">JSON</a> · <a href="images/normal_combine-graph.png">Graph</a> · <a href="images/normal_combine-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="normal_sobel.html"><img src="images/normal_sobel-thumb.png" alt="Normal Sobel" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="normal_sobel.html">Normal Sobel</a></td>
+<td><a href="../examples/normal_sobel.json">JSON</a> · <a href="images/normal_sobel-graph.png">Graph</a> · <a href="images/normal_sobel-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="normal_transform.html"><img src="images/normal_transform-thumb.png" alt="Normal Transform" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="normal_transform.html">Normal Transform</a></td>
+<td><a href="../examples/normal_transform.json">JSON</a> · <a href="images/normal_transform-graph.png">Graph</a> · <a href="images/normal_transform-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="normal_rotate.html"><img src="images/normal_rotate-thumb.png" alt="Normal Vector Rotation" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="normal_rotate.html">Normal Vector Rotation</a></td>
+<td><a href="../examples/normal_rotate.json">JSON</a> · <a href="images/normal_rotate-graph.png">Graph</a> · <a href="images/normal_rotate-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="normal_to_height.html"><img src="images/normal_to_height-thumb.png" alt="Normal to Height" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="normal_to_height.html">Normal to Height</a></td>
+<td><a href="../examples/normal_to_height.json">JSON</a> · <a href="images/normal_to_height-graph.png">Graph</a> · <a href="images/normal_to_height-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="normalize.html"><img src="images/normalize-thumb.png" alt="Normalize" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="normalize.html">Normalize</a></td>
+<td><a href="../examples/normalize.json">JSON</a> · <a href="images/normalize-graph.png">Graph</a> · <a href="images/normalize-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="pbr.html"><img src="images/pbr-thumb.png" alt="OpenPBR Surface" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="pbr.html">OpenPBR Surface</a></td>
+<td><a href="../examples/pbr.json">JSON</a> · <a href="images/pbr-graph.png">Graph</a> · <a href="images/pbr-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="albedo_check.html"><img src="images/albedo_check-thumb.png" alt="PBR Albedo Check" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="albedo_check.html">PBR Albedo Check</a></td>
+<td><a href="../examples/albedo_check.json">JSON</a> · <a href="images/albedo_check-graph.png">Graph</a> · <a href="images/albedo_check-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="position_falloff.html"><img src="images/position_falloff-thumb.png" alt="Position Falloff" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="position_falloff.html">Position Falloff</a></td>
+<td><a href="../examples/position_falloff.json">JSON</a> · <a href="images/position_falloff-graph.png">Graph</a> · <a href="images/position_falloff-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="spec_gloss.html"><img src="images/spec_gloss-thumb.png" alt="Specular / Glossiness" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="spec_gloss.html">Specular / Glossiness</a></td>
+<td><a href="../examples/spec_gloss.json">JSON</a> · <a href="images/spec_gloss-graph.png">Graph</a> · <a href="images/spec_gloss-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="normal_light.html"><img src="images/normal_light-thumb.png" alt="World Normal Light" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="normal_light.html">World Normal Light</a></td>
+<td><a href="../examples/normal_light.json">JSON</a> · <a href="images/normal_light-graph.png">Graph</a> · <a href="images/normal_light-output.png">Output</a></td>
+</tr>
+</tbody>
+</table></main></body></html>

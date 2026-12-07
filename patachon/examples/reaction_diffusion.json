@@ -1,0 +1,53 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "cell_scatter",
+        "type_version": 1,
+        "params": {
+          "jitter": 0.75,
+          "profile": "Disk",
+          "radius": 0.18,
+          "scale": 8,
+          "seed": 11,
+          "variation": 0.4000000059604645
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "reaction_diffusion",
+        "type_version": 1,
+        "params": {
+          "contrast": 1.0,
+          "feed": 0.033,
+          "iterations": 112,
+          "kill": 0.059,
+          "radius": 1.6
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "cellular_pattern",
+        "type_version": 1,
+        "params": {
+          "color_seed": 0.0,
+          "invert": false,
+          "jitter": 0.699999988079071,
+          "scale": 9,
+          "seed": 13,
+          "softness": 0.12,
+          "style": "Soft walls",
+          "wall": 0.045
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

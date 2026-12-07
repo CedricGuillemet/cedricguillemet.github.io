@@ -1,0 +1,77 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "checker",
+        "type_version": 1,
+        "params": {
+          "color_a": [
+            0.03,
+            0.3,
+            0.8,
+            1
+          ],
+          "color_b": [
+            1,
+            0.4,
+            0.06,
+            1
+          ],
+          "columns": 8.0,
+          "rows": 8.0
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "radial_gradient",
+        "type_version": 1,
+        "params": {
+          "angle": 0.0,
+          "falloff": 1.0,
+          "mode": "Radial",
+          "radius": 0.6,
+          "x": 0.5,
+          "y": 0.5
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          235.0
+        ]
+      },
+      "3": {
+        "id": 3,
+        "type": "alpha_merge",
+        "type_version": 1,
+        "params": {},
+        "inputs": {
+          "alpha": {
+            "node": 2,
+            "port": "out"
+          },
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 3,
+    "port": "out"
+  }
+}

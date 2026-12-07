@@ -1,0 +1,59 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "shape",
+        "type_version": 1,
+        "params": {
+          "height": 0.87,
+          "radius": 0.07999999821186066,
+          "shape": "Heart",
+          "sides": 6.0,
+          "softness": 0.004999999888241291,
+          "width": 0.89,
+          "x": 0.5,
+          "y": 0.5
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "tile_pattern",
+        "type_version": 1,
+        "params": {
+          "columns": 6,
+          "jitter": 0.19,
+          "pattern": "Image",
+          "rotation": 45,
+          "rows": 5,
+          "seed": 37,
+          "size": 0.800000011920929,
+          "skip": 0.06,
+          "split": 0.56
+        },
+        "inputs": {
+          "pattern": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

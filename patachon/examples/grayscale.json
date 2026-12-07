@@ -1,0 +1,44 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "glsl",
+        "type_version": 1,
+        "params": {
+          "source": "vec4 material(vec2 uv) { return vec4(floor(uv.x * 4.0) / 3.0, floor(uv.y * 4.0) / 3.0, 0.5, 1.0); }"
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "grayscale",
+        "type_version": 1,
+        "params": {
+          "mode": "Luma"
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

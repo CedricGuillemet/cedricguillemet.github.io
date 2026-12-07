@@ -1,0 +1,33 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "starburst",
+        "type_version": 1,
+        "params": {
+          "angle": 0.0,
+          "branches": 27,
+          "jitter": 0.5,
+          "radius": 0.4699999988079071,
+          "seed": 15,
+          "tiling": 1.0,
+          "variation": 0.75,
+          "width": 0.2199999988079071
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

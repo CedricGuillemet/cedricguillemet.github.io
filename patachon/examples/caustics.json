@@ -1,0 +1,52 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "glsl",
+        "type_version": 1,
+        "params": {
+          "source": "vec4 material(vec2 uv) { vec2 p=6.2831853*uv; float h=0.5+0.19*cos(3.0*p.x+0.55*sin(2.0*p.y))+0.16*cos(3.0*p.y+0.6*sin(2.0*p.x)); return vec4(vec3(h),1); }"
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "caustics",
+        "type_version": 1,
+        "params": {
+          "distance": 0.22,
+          "gain": 0.34,
+          "height_scale": 0.12,
+          "ior": 1.42,
+          "light_x": 0.5,
+          "light_y": 0.5,
+          "light_z": 1.5,
+          "radius": 2.0,
+          "source": "Overhead"
+        },
+        "inputs": {
+          "height": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

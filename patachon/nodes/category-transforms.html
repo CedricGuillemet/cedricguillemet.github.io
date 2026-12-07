@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Transforms — Patachon</title><style>
+:root { color-scheme: dark light; }
+body { margin: 0; background: #10151b; color: #e4eaf0;
+       font: 16px/1.6 system-ui, sans-serif; }
+header { padding: 14px max(24px, calc((100% - 1100px)/2)); background: #1b2530;
+         position: sticky; top: 0; border-bottom: 1px solid #334353; }
+header a { margin-right: 24px; }
+main { max-width: 1100px; margin: 32px auto; padding: 0 24px 48px; overflow-wrap: anywhere; }
+a { color: #8ac5ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.25; scroll-margin-top: 80px; }
+img { max-width: 100%; height: auto; border-radius: 4px; }
+.node-thumbnail { width: 48px; height: 48px; vertical-align: middle; object-fit: contain; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { padding: 10px 12px; text-align: left; border: 1px solid #334353; }
+th { background: #1b2530; white-space: nowrap; }
+td:has(.node-thumbnail) { width: 48px; }
+tr:nth-child(even) { background: #151e27; }
+pre, code { background: #1b2530; font-size: 0.9em; border-radius: 4px; }
+code { padding: 2px 5px; }
+pre { padding: 16px; overflow-x: auto; }
+pre code { padding: 0; }
+blockquote { border-left: 3px solid #617991; margin-left: 0; padding-left: 20px; }
+@media (max-width: 650px) {
+  main { padding: 0 12px 32px; }
+  th, td { padding: 6px; }
+  header a { margin-right: 12px; }
+}
+</style></head><body><header><a href="../index.html">Home</a> <a href="index.html">Node library</a> <a href="../guide.html">Guide</a></header><main><h1 id="transforms">Transforms</h1>
+<p><a href="index.html">All built-in nodes</a></p>
+<table>
+<thead>
+<tr>
+<th>Thumbnail</th>
+<th>Node</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="planar_projection.html"><img src="images/planar_projection-thumb.png" alt="3D Planar Projection" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="planar_projection.html">3D Planar Projection</a></td>
+<td><a href="../examples/planar_projection.json">JSON</a> · <a href="images/planar_projection-graph.png">Graph</a> · <a href="images/planar_projection-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="auto_crop.html"><img src="images/auto_crop-thumb.png" alt="Auto Crop" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="auto_crop.html">Auto Crop</a></td>
+<td><a href="../examples/auto_crop.json">JSON</a> · <a href="images/auto_crop-graph.png">Graph</a> · <a href="images/auto_crop-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="clone_image.html"><img src="images/clone_image-thumb.png" alt="Clone Image" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="clone_image.html">Clone Image</a></td>
+<td><a href="../examples/clone_image.json">JSON</a> · <a href="images/clone_image-graph.png">Graph</a> · <a href="images/clone_image-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="crop_maps.html"><img src="images/crop_maps-thumb.png" alt="Crop Maps" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="crop_maps.html">Crop Maps</a></td>
+<td><a href="../examples/crop_maps.json">JSON</a> · <a href="images/crop_maps-graph.png">Graph</a> · <a href="images/crop_maps-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="directional_warp.html"><img src="images/directional_warp-thumb.png" alt="Directional Warp" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="directional_warp.html">Directional Warp</a></td>
+<td><a href="../examples/directional_warp.json">JSON</a> · <a href="images/directional_warp-graph.png">Graph</a> · <a href="images/directional_warp-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="extend_shape.html"><img src="images/extend_shape-thumb.png" alt="Extend Shape" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="extend_shape.html">Extend Shape</a></td>
+<td><a href="../examples/extend_shape.json">JSON</a> · <a href="images/extend_shape-graph.png">Graph</a> · <a href="images/extend_shape-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="mapped_rotation.html"><img src="images/mapped_rotation-thumb.png" alt="Mapped Rotation" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="mapped_rotation.html">Mapped Rotation</a></td>
+<td><a href="../examples/mapped_rotation.json">JSON</a> · <a href="images/mapped_rotation-graph.png">Graph</a> · <a href="images/mapped_rotation-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="mirror.html"><img src="images/mirror-thumb.png" alt="Mirror" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="mirror.html">Mirror</a></td>
+<td><a href="../examples/mirror.json">JSON</a> · <a href="images/mirror-graph.png">Graph</a> · <a href="images/mirror-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="multi_directional_warp.html"><img src="images/multi_directional_warp-thumb.png" alt="Multi Directional Warp" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="multi_directional_warp.html">Multi Directional Warp</a></td>
+<td><a href="../examples/multi_directional_warp.json">JSON</a> · <a href="images/multi_directional_warp-graph.png">Graph</a> · <a href="images/multi_directional_warp-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="perturb.html"><img src="images/perturb-thumb.png" alt="Perturb" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="perturb.html">Perturb</a></td>
+<td><a href="../examples/perturb.json">JSON</a> · <a href="images/perturb-graph.png">Graph</a> · <a href="images/perturb-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="polar_transform.html"><img src="images/polar_transform-thumb.png" alt="Polar Transform" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="polar_transform.html">Polar Transform</a></td>
+<td><a href="../examples/polar_transform.json">JSON</a> · <a href="images/polar_transform-graph.png">Graph</a> · <a href="images/polar_transform-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="quad_transform.html"><img src="images/quad_transform-thumb.png" alt="Quad Transform" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="quad_transform.html">Quad Transform</a></td>
+<td><a href="../examples/quad_transform.json">JSON</a> · <a href="images/quad_transform-graph.png">Graph</a> · <a href="images/quad_transform-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="region_mapper.html"><img src="images/region_mapper-thumb.png" alt="Region Mapper" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="region_mapper.html">Region Mapper</a></td>
+<td><a href="../examples/region_mapper.json">JSON</a> · <a href="images/region_mapper-graph.png">Graph</a> · <a href="images/region_mapper-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="shape_mapper.html"><img src="images/shape_mapper-thumb.png" alt="Shape Mapper" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="shape_mapper.html">Shape Mapper</a></td>
+<td><a href="../examples/shape_mapper.json">JSON</a> · <a href="images/shape_mapper-graph.png">Graph</a> · <a href="images/shape_mapper-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="skew.html"><img src="images/skew-thumb.png" alt="Skew" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="skew.html">Skew</a></td>
+<td><a href="../examples/skew.json">JSON</a> · <a href="images/skew-graph.png">Graph</a> · <a href="images/skew-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="swirl.html"><img src="images/swirl-thumb.png" alt="Swirl" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="swirl.html">Swirl</a></td>
+<td><a href="../examples/swirl.json">JSON</a> · <a href="images/swirl-graph.png">Graph</a> · <a href="images/swirl-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="symmetry.html"><img src="images/symmetry-thumb.png" alt="Symmetry" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="symmetry.html">Symmetry</a></td>
+<td><a href="../examples/symmetry.json">JSON</a> · <a href="images/symmetry-graph.png">Graph</a> · <a href="images/symmetry-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="tile_safe_transform.html"><img src="images/tile_safe_transform-thumb.png" alt="Tile-Safe Transform" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="tile_safe_transform.html">Tile-Safe Transform</a></td>
+<td><a href="../examples/tile_safe_transform.json">JSON</a> · <a href="images/tile_safe_transform-graph.png">Graph</a> · <a href="images/tile_safe_transform-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="transform.html"><img src="images/transform-thumb.png" alt="Transform" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="transform.html">Transform</a></td>
+<td><a href="../examples/transform.json">JSON</a> · <a href="images/transform-graph.png">Graph</a> · <a href="images/transform-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="trapezoid_transform.html"><img src="images/trapezoid_transform-thumb.png" alt="Trapezoid Transform" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="trapezoid_transform.html">Trapezoid Transform</a></td>
+<td><a href="../examples/trapezoid_transform.json">JSON</a> · <a href="images/trapezoid_transform-graph.png">Graph</a> · <a href="images/trapezoid_transform-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="triplanar.html"><img src="images/triplanar-thumb.png" alt="Triplanar Projection" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="triplanar.html">Triplanar Projection</a></td>
+<td><a href="../examples/triplanar.json">JSON</a> · <a href="images/triplanar-graph.png">Graph</a> · <a href="images/triplanar-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="vector_warp.html"><img src="images/vector_warp-thumb.png" alt="Vector Warp" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="vector_warp.html">Vector Warp</a></td>
+<td><a href="../examples/vector_warp.json">JSON</a> · <a href="images/vector_warp-graph.png">Graph</a> · <a href="images/vector_warp-output.png">Output</a></td>
+</tr>
+</tbody>
+</table></main></body></html>

@@ -1,0 +1,96 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "weave",
+        "type_version": 1,
+        "params": {
+          "columns": 9,
+          "relief": 0.699999988079071,
+          "rows": 9,
+          "width": 0.7400000095367432
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "radial_gradient",
+        "type_version": 1,
+        "params": {
+          "angle": 0.0,
+          "falloff": 1.0,
+          "mode": "Radial",
+          "radius": 0.64,
+          "x": 0.5,
+          "y": 0.5
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          235.0
+        ]
+      },
+      "3": {
+        "id": 3,
+        "type": "fractal_noise",
+        "type_version": 1,
+        "params": {
+          "gain": 0.550000011920929,
+          "lacunarity": 2.0,
+          "octaves": 5.0,
+          "profile": "Clouds",
+          "scale": 3,
+          "seed": 11
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          450.0
+        ]
+      },
+      "4": {
+        "id": 4,
+        "type": "directional_warp",
+        "type_version": 1,
+        "params": {
+          "angle": 0.0,
+          "angle_span": 180,
+          "fade": 0.75,
+          "strength": 0.17,
+          "trail": 0.35,
+          "trail_mode": "Average"
+        },
+        "inputs": {
+          "angle_map": {
+            "node": 3,
+            "port": "out"
+          },
+          "in": {
+            "node": 1,
+            "port": "out"
+          },
+          "intensity_map": {
+            "node": 2,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 4,
+    "port": "out"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "glsl",
+        "type_version": 1,
+        "params": {
+          "source": "vec4 material(vec2 uv){vec2 t=uv-.5; float r=length(vec2(t.x,1.4*t.y));return vec4(0.96,0.46+0.5*uv.x,0.18,1-smoothstep(.4,.45,r));}"
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "glsl",
+        "type_version": 1,
+        "params": {
+          "source": "vec4 material(vec2 uv){vec2 t=abs(uv-.5); float d=t.x+t.y;return vec4(.06,.65+uv.y*.25,.8,1-smoothstep(.36,.43,d));}"
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          230.0
+        ]
+      },
+      "3": {
+        "id": 3,
+        "type": "stamp_scatter",
+        "type_version": 1,
+        "params": {
+          "angle": 0.0,
+          "columns": 7,
+          "coverage": "Alpha",
+          "density": 1.0,
+          "jitter": 0.7300000190734863,
+          "pattern_mix": 0.5,
+          "rotation_variation": 140.0,
+          "rows": 7,
+          "seed": 45,
+          "size": 1.28,
+          "size_variation": 0.3499999940395355,
+          "tint_variation": 0.0
+        },
+        "inputs": {
+          "pattern_a": {
+            "node": 1,
+            "port": "out"
+          },
+          "pattern_b": {
+            "node": 2,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      },
+      "4": {
+        "id": 4,
+        "type": "scatter_mask",
+        "type_version": 1,
+        "params": {
+          "density": 0.8,
+          "mode": "Binary",
+          "pattern": "B",
+          "seed": 0.0
+        },
+        "inputs": {
+          "instances": {
+            "node": 3,
+            "port": "instances"
+          }
+        },
+        "position": [
+          472.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 4,
+    "port": "out"
+  }
+}

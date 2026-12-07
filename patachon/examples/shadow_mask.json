@@ -1,0 +1,54 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "shape",
+        "type_version": 1,
+        "params": {
+          "height": 0.48,
+          "radius": 0.07999999821186066,
+          "shape": "NGon",
+          "sides": 6,
+          "softness": 0.004999999888241291,
+          "width": 0.48,
+          "x": 0.5,
+          "y": 0.5
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "shadow_mask",
+        "type_version": 1,
+        "params": {
+          "angle": -38,
+          "distance": 34,
+          "softness": 17,
+          "threshold": 0.5
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

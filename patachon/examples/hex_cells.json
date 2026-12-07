@@ -1,0 +1,30 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "hex_cells",
+        "type_version": 1,
+        "params": {
+          "columns": 7,
+          "gap": 0.11,
+          "profile": "Hexagons",
+          "relief": 0.800000011920929,
+          "row_pairs": 4
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

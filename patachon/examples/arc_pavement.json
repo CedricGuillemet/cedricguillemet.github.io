@@ -1,0 +1,32 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "arc_pavement",
+        "type_version": 1,
+        "params": {
+          "bricks": 6,
+          "columns": 3,
+          "curvature": 0.83,
+          "gap": 0.09000000357627869,
+          "rows": 8,
+          "seed": 19,
+          "variation": 0.3499999940395355
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

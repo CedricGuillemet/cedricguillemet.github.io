@@ -1,0 +1,31 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "mesh_blocks",
+        "type_version": 1,
+        "params": {
+          "bevel": 0.10999999940395355,
+          "columns": 5,
+          "diagonal": true,
+          "length": 0.8999999761581421,
+          "rows": 5,
+          "width": 0.36
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

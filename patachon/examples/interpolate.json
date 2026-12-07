@@ -1,0 +1,92 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "interpolate",
+        "type_version": 1,
+        "params": {
+          "factor": 0.5,
+          "space": "Oklab"
+        },
+        "inputs": {
+          "a": {
+            "node": 2,
+            "port": "out"
+          },
+          "b": {
+            "node": 3,
+            "port": "out"
+          },
+          "mask": {
+            "node": 4,
+            "port": "out"
+          }
+        },
+        "position": [
+          510.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "solid",
+        "type_version": 1,
+        "params": {
+          "color": [
+            0.1,
+            0.25,
+            0.72,
+            1
+          ]
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "3": {
+        "id": 3,
+        "type": "solid",
+        "type_version": 1,
+        "params": {
+          "color": [
+            0.95,
+            0.22,
+            0.14,
+            1
+          ]
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          245.0
+        ]
+      },
+      "4": {
+        "id": 4,
+        "type": "noise",
+        "type_version": 1,
+        "params": {
+          "noise": "Worley Edge",
+          "octaves": 4.0,
+          "scale": 7.0,
+          "seed": 0.0
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          470.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

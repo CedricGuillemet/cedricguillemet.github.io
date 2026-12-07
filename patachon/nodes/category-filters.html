@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Filters — Patachon</title><style>
+:root { color-scheme: dark light; }
+body { margin: 0; background: #10151b; color: #e4eaf0;
+       font: 16px/1.6 system-ui, sans-serif; }
+header { padding: 14px max(24px, calc((100% - 1100px)/2)); background: #1b2530;
+         position: sticky; top: 0; border-bottom: 1px solid #334353; }
+header a { margin-right: 24px; }
+main { max-width: 1100px; margin: 32px auto; padding: 0 24px 48px; overflow-wrap: anywhere; }
+a { color: #8ac5ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.25; scroll-margin-top: 80px; }
+img { max-width: 100%; height: auto; border-radius: 4px; }
+.node-thumbnail { width: 48px; height: 48px; vertical-align: middle; object-fit: contain; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { padding: 10px 12px; text-align: left; border: 1px solid #334353; }
+th { background: #1b2530; white-space: nowrap; }
+td:has(.node-thumbnail) { width: 48px; }
+tr:nth-child(even) { background: #151e27; }
+pre, code { background: #1b2530; font-size: 0.9em; border-radius: 4px; }
+code { padding: 2px 5px; }
+pre { padding: 16px; overflow-x: auto; }
+pre code { padding: 0; }
+blockquote { border-left: 3px solid #617991; margin-left: 0; padding-left: 20px; }
+@media (max-width: 650px) {
+  main { padding: 0 12px 32px; }
+  th, td { padding: 6px; }
+  header a { margin-right: 12px; }
+}
+</style></head><body><header><a href="../index.html">Home</a> <a href="index.html">Node library</a> <a href="../guide.html">Guide</a></header><main><h1 id="filters">Filters</h1>
+<p><a href="index.html">All built-in nodes</a></p>
+<table>
+<thead>
+<tr>
+<th>Thumbnail</th>
+<th>Node</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="alpha_association.html"><img src="images/alpha_association-thumb.png" alt="Alpha Association" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="alpha_association.html">Alpha Association</a></td>
+<td><a href="../examples/alpha_association.json">JSON</a> · <a href="images/alpha_association-graph.png">Graph</a> · <a href="images/alpha_association-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="anisotropic_blur.html"><img src="images/anisotropic_blur-thumb.png" alt="Anisotropic Blur" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="anisotropic_blur.html">Anisotropic Blur</a></td>
+<td><a href="../examples/anisotropic_blur.json">JSON</a> · <a href="images/anisotropic_blur-graph.png">Graph</a> · <a href="images/anisotropic_blur-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="auto_levels.html"><img src="images/auto_levels-thumb.png" alt="Auto Levels" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="auto_levels.html">Auto Levels</a></td>
+<td><a href="../examples/auto_levels.json">JSON</a> · <a href="images/auto_levels-graph.png">Graph</a> · <a href="images/auto_levels-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="blur.html"><img src="images/blur-thumb.png" alt="Blur" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="blur.html">Blur</a></td>
+<td><a href="../examples/blur.json">JSON</a> · <a href="images/blur-graph.png">Graph</a> · <a href="images/blur-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="channel_mixer.html"><img src="images/channel_mixer-thumb.png" alt="Channel Mixer" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="channel_mixer.html">Channel Mixer</a></td>
+<td><a href="../examples/channel_mixer.json">JSON</a> · <a href="images/channel_mixer-graph.png">Graph</a> · <a href="images/channel_mixer-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="chrominance.html"><img src="images/chrominance-thumb.png" alt="Chrominance Extract" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="chrominance.html">Chrominance Extract</a></td>
+<td><a href="../examples/chrominance.json">JSON</a> · <a href="images/chrominance-graph.png">Graph</a> · <a href="images/chrominance-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="clamp.html"><img src="images/clamp-thumb.png" alt="Clamp" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="clamp.html">Clamp</a></td>
+<td><a href="../examples/clamp.json">JSON</a> · <a href="images/clamp-graph.png">Graph</a> · <a href="images/clamp-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="color_match.html"><img src="images/color_match-thumb.png" alt="Color Match" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="color_match.html">Color Match</a></td>
+<td><a href="../examples/color_match.json">JSON</a> · <a href="images/color_match-graph.png">Graph</a> · <a href="images/color_match-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="color_space.html"><img src="images/color_space-thumb.png" alt="Color Space" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="color_space.html">Color Space</a></td>
+<td><a href="../examples/color_space.json">JSON</a> · <a href="images/color_space-graph.png">Graph</a> · <a href="images/color_space-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="color_mask.html"><img src="images/color_mask-thumb.png" alt="Color to Mask" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="color_mask.html">Color to Mask</a></td>
+<td><a href="../examples/color_mask.json">JSON</a> · <a href="images/color_mask-graph.png">Graph</a> · <a href="images/color_mask-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="contrast_luminosity.html"><img src="images/contrast_luminosity-thumb.png" alt="Contrast / Luminosity" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="contrast_luminosity.html">Contrast / Luminosity</a></td>
+<td><a href="../examples/contrast_luminosity.json">JSON</a> · <a href="images/contrast_luminosity-graph.png">Graph</a> · <a href="images/contrast_luminosity-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="cross_section.html"><img src="images/cross_section-thumb.png" alt="Cross Section" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="cross_section.html">Cross Section</a></td>
+<td><a href="../examples/cross_section.json">JSON</a> · <a href="images/cross_section-graph.png">Graph</a> · <a href="images/cross_section-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="diffusion.html"><img src="images/diffusion-thumb.png" alt="Diffusion" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="diffusion.html">Diffusion</a></td>
+<td><a href="../examples/diffusion.json">JSON</a> · <a href="images/diffusion-graph.png">Graph</a> · <a href="images/diffusion-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="edge_detect.html"><img src="images/edge_detect-thumb.png" alt="Edge Detect" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="edge_detect.html">Edge Detect</a></td>
+<td><a href="../examples/edge_detect.json">JSON</a> · <a href="images/edge_detect-graph.png">Graph</a> · <a href="images/edge_detect-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="emboss.html"><img src="images/emboss-thumb.png" alt="Emboss" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="emboss.html">Emboss</a></td>
+<td><a href="../examples/emboss.json">JSON</a> · <a href="images/emboss-graph.png">Graph</a> · <a href="images/emboss-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="exposure.html"><img src="images/exposure-thumb.png" alt="Exposure" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="exposure.html">Exposure</a></td>
+<td><a href="../examples/exposure.json">JSON</a> · <a href="images/exposure-graph.png">Graph</a> · <a href="images/exposure-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="fxaa.html"><img src="images/fxaa-thumb.png" alt="FXAA" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="fxaa.html">FXAA</a></td>
+<td><a href="../examples/fxaa.json">JSON</a> · <a href="images/fxaa-graph.png">Graph</a> · <a href="images/fxaa-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="flood_fill.html"><img src="images/flood_fill-thumb.png" alt="Flood Fill" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="flood_fill.html">Flood Fill</a></td>
+<td><a href="../examples/flood_fill.json">JSON</a> · <a href="images/flood_fill-graph.png">Graph</a> · <a href="images/flood_fill-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="gradient_map.html"><img src="images/gradient_map-thumb.png" alt="Gradient Map" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="gradient_map.html">Gradient Map</a></td>
+<td><a href="../examples/gradient_map.json">JSON</a> · <a href="images/gradient_map-graph.png">Graph</a> · <a href="images/gradient_map-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="grayscale.html"><img src="images/grayscale-thumb.png" alt="Grayscale" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="grayscale.html">Grayscale</a></td>
+<td><a href="../examples/grayscale.json">JSON</a> · <a href="images/grayscale-graph.png">Graph</a> · <a href="images/grayscale-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="hdr_viewer.html"><img src="images/hdr_viewer-thumb.png" alt="HDR Range Viewer" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="hdr_viewer.html">HDR Range Viewer</a></td>
+<td><a href="../examples/hdr_viewer.json">JSON</a> · <a href="images/hdr_viewer-graph.png">Graph</a> · <a href="images/hdr_viewer-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="hald_clut.html"><img src="images/hald_clut-thumb.png" alt="Hald CLUT" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="hald_clut.html">Hald CLUT</a></td>
+<td><a href="../examples/hald_clut.json">JSON</a> · <a href="images/hald_clut-graph.png">Graph</a> · <a href="images/hald_clut-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="height_frequencies.html"><img src="images/height_frequencies-thumb.png" alt="Height Frequencies" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="height_frequencies.html">Height Frequencies</a></td>
+<td><a href="../examples/height_frequencies.json">JSON</a> · <a href="images/height_frequencies-graph.png">Graph</a> · <a href="images/height_frequencies-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="highpass.html"><img src="images/highpass-thumb.png" alt="Highpass" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="highpass.html">Highpass</a></td>
+<td><a href="../examples/highpass.json">JSON</a> · <a href="images/highpass-graph.png">Graph</a> · <a href="images/highpass-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="histogram_range.html"><img src="images/histogram_range-thumb.png" alt="Histogram Range" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="histogram_range.html">Histogram Range</a></td>
+<td><a href="../examples/histogram_range.json">JSON</a> · <a href="images/histogram_range-graph.png">Graph</a> · <a href="images/histogram_range-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="histogram_scan.html"><img src="images/histogram_scan-thumb.png" alt="Histogram Scan" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="histogram_scan.html">Histogram Scan</a></td>
+<td><a href="../examples/histogram_scan.json">JSON</a> · <a href="images/histogram_scan-graph.png">Graph</a> · <a href="images/histogram_scan-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="histogram_select.html"><img src="images/histogram_select-thumb.png" alt="Histogram Select" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="histogram_select.html">Histogram Select</a></td>
+<td><a href="../examples/histogram_select.json">JSON</a> · <a href="images/histogram_select-graph.png">Graph</a> · <a href="images/histogram_select-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="histogram_shift.html"><img src="images/histogram_shift-thumb.png" alt="Histogram Shift" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="histogram_shift.html">Histogram Shift</a></td>
+<td><a href="../examples/histogram_shift.json">JSON</a> · <a href="images/histogram_shift-graph.png">Graph</a> · <a href="images/histogram_shift-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="hsl.html"><img src="images/hsl-thumb.png" alt="Hue / Saturation / Lightness" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="hsl.html">Hue / Saturation / Lightness</a></td>
+<td><a href="../examples/hsl.json">JSON</a> · <a href="images/hsl-graph.png">Graph</a> · <a href="images/hsl-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="invert.html"><img src="images/invert-thumb.png" alt="Invert" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="invert.html">Invert</a></td>
+<td><a href="../examples/invert.json">JSON</a> · <a href="images/invert-graph.png">Graph</a> · <a href="images/invert-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="levels.html"><img src="images/levels-thumb.png" alt="Levels" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="levels.html">Levels</a></td>
+<td><a href="../examples/levels.json">JSON</a> · <a href="images/levels-graph.png">Graph</a> · <a href="images/levels-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="lighting_cancel.html"><img src="images/lighting_cancel-thumb.png" alt="Lighting Cancellation" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="lighting_cancel.html">Lighting Cancellation</a></td>
+<td><a href="../examples/lighting_cancel.json">JSON</a> · <a href="images/lighting_cancel-graph.png">Graph</a> · <a href="images/lighting_cancel-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="mask_distance.html"><img src="images/mask_distance-thumb.png" alt="Mask Distance" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="mask_distance.html">Mask Distance</a></td>
+<td><a href="../examples/mask_distance.json">JSON</a> · <a href="images/mask_distance-graph.png">Graph</a> · <a href="images/mask_distance-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="min_max.html"><img src="images/min_max-thumb.png" alt="Min Max" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="min_max.html">Min Max</a></td>
+<td><a href="../examples/min_max.json">JSON</a> · <a href="images/min_max-graph.png">Graph</a> · <a href="images/min_max-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="mosaic_warp.html"><img src="images/mosaic_warp-thumb.png" alt="Mosaic Warp" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="mosaic_warp.html">Mosaic Warp</a></td>
+<td><a href="../examples/mosaic_warp.json">JSON</a> · <a href="images/mosaic_warp-graph.png">Graph</a> · <a href="images/mosaic_warp-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="nonuniform_blur.html"><img src="images/nonuniform_blur-thumb.png" alt="Non-Uniform Blur" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="nonuniform_blur.html">Non-Uniform Blur</a></td>
+<td><a href="../examples/nonuniform_blur.json">JSON</a> · <a href="images/nonuniform_blur-graph.png">Graph</a> · <a href="images/nonuniform_blur-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="pow.html"><img src="images/pow-thumb.png" alt="Power" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="pow.html">Power</a></td>
+<td><a href="../examples/pow.json">JSON</a> · <a href="images/pow-graph.png">Graph</a> · <a href="images/pow-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="quantize.html"><img src="images/quantize-thumb.png" alt="Quantize" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="quantize.html">Quantize</a></td>
+<td><a href="../examples/quantize.json">JSON</a> · <a href="images/quantize-graph.png">Graph</a> · <a href="images/quantize-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="radial_blur.html"><img src="images/radial_blur-thumb.png" alt="Radial Blur" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="radial_blur.html">Radial Blur</a></td>
+<td><a href="../examples/radial_blur.json">JSON</a> · <a href="images/radial_blur-graph.png">Graph</a> · <a href="images/radial_blur-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="reaction_diffusion.html"><img src="images/reaction_diffusion-thumb.png" alt="Reaction Diffusion" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="reaction_diffusion.html">Reaction Diffusion</a></td>
+<td><a href="../examples/reaction_diffusion.json">JSON</a> · <a href="images/reaction_diffusion-graph.png">Graph</a> · <a href="images/reaction_diffusion-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="region_color.html"><img src="images/region_color-thumb.png" alt="Region Color" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="region_color.html">Region Color</a></td>
+<td><a href="../examples/region_color.json">JSON</a> · <a href="images/region_color-graph.png">Graph</a> · <a href="images/region_color-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="region_coordinates.html"><img src="images/region_coordinates-thumb.png" alt="Region Coordinates" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="region_coordinates.html">Region Coordinates</a></td>
+<td><a href="../examples/region_coordinates.json">JSON</a> · <a href="images/region_coordinates-graph.png">Graph</a> · <a href="images/region_coordinates-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="region_index.html"><img src="images/region_index-thumb.png" alt="Region Index" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="region_index.html">Region Index</a></td>
+<td><a href="../examples/region_index.json">JSON</a> · <a href="images/region_index-graph.png">Graph</a> · <a href="images/region_index-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="replace_color.html"><img src="images/replace_color-thumb.png" alt="Replace Color" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="replace_color.html">Replace Color</a></td>
+<td><a href="../examples/replace_color.json">JSON</a> · <a href="images/replace_color-graph.png">Graph</a> · <a href="images/replace_color-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="replace_color_range.html"><img src="images/replace_color_range-thumb.png" alt="Replace Color Range" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="replace_color_range.html">Replace Color Range</a></td>
+<td><a href="../examples/replace_color_range.json">JSON</a> · <a href="images/replace_color_range-graph.png">Graph</a> · <a href="images/replace_color_range-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="scatter_mask.html"><img src="images/scatter_mask-thumb.png" alt="Scatter Mask" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="scatter_mask.html">Scatter Mask</a></td>
+<td><a href="../examples/scatter_mask.json">JSON</a> · <a href="images/scatter_mask-graph.png">Graph</a> · <a href="images/scatter_mask-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="shadow_mask.html"><img src="images/shadow_mask-thumb.png" alt="Shadow Mask" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="shadow_mask.html">Shadow Mask</a></td>
+<td><a href="../examples/shadow_mask.json">JSON</a> · <a href="images/shadow_mask-graph.png">Graph</a> · <a href="images/shadow_mask-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="shape_effect.html"><img src="images/shape_effect-thumb.png" alt="Shape Effect" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="shape_effect.html">Shape Effect</a></td>
+<td><a href="../examples/shape_effect.json">JSON</a> · <a href="images/shape_effect-graph.png">Graph</a> · <a href="images/shape_effect-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="sharpen.html"><img src="images/sharpen-thumb.png" alt="Sharpen" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="sharpen.html">Sharpen</a></td>
+<td><a href="../examples/sharpen.json">JSON</a> · <a href="images/sharpen-graph.png">Graph</a> · <a href="images/sharpen-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="slope_blur.html"><img src="images/slope_blur-thumb.png" alt="Slope Blur" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="slope_blur.html">Slope Blur</a></td>
+<td><a href="../examples/slope_blur.json">JSON</a> · <a href="images/slope_blur-graph.png">Graph</a> · <a href="images/slope_blur-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="threshold.html"><img src="images/threshold-thumb.png" alt="Threshold" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="threshold.html">Threshold</a></td>
+<td><a href="../examples/threshold.json">JSON</a> · <a href="images/threshold-graph.png">Graph</a> · <a href="images/threshold-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="white_balance.html"><img src="images/white_balance-thumb.png" alt="White Balance" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="white_balance.html">White Balance</a></td>
+<td><a href="../examples/white_balance.json">JSON</a> · <a href="images/white_balance-graph.png">Graph</a> · <a href="images/white_balance-output.png">Output</a></td>
+</tr>
+</tbody>
+</table></main></body></html>

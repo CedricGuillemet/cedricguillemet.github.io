@@ -1,0 +1,57 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "checker",
+        "type_version": 1,
+        "params": {
+          "color_a": [
+            0.13,
+            0.54,
+            0.77,
+            1
+          ],
+          "color_b": [
+            0.7,
+            0.24,
+            0.05,
+            0.7
+          ],
+          "columns": 4,
+          "rows": 4
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "invert",
+        "type_version": 1,
+        "params": {
+          "amount": 0.92
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

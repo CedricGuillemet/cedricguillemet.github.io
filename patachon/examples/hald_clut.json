@@ -1,0 +1,60 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "checker",
+        "type_version": 1,
+        "params": {
+          "color_a": [
+            0.11,
+            0.44,
+            0.76,
+            1
+          ],
+          "color_b": [
+            0.83,
+            0.43,
+            0.13,
+            1
+          ],
+          "columns": 8.0,
+          "rows": 8.0
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "hald_clut",
+        "type_version": 1,
+        "params": {
+          "alpha_weight": false,
+          "amount": 0.9,
+          "color_space": "Linear",
+          "path": "assets/hald-cinema.png"
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

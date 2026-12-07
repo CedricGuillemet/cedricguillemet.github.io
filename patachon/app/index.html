@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Patachon</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #1e1e1e; }
+      #patachon-canvas { display: block; width: 100vw; height: 100vh; outline: none; }
+      #patachon-status, #patachon-error {
+        position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+        color: #ccc; font: 16px system-ui, sans-serif; pointer-events: none;
+      }
+      #patachon-error { display: none; color: #f88; background: #1e1e1e; padding: 2em; text-align: center; }
+    </style>
+    <script type="importmap">
+      { "imports": {
+        "imgui-sys-v1": "./imgui-sys-v1-wrapper.js",
+        "env": "./imgui-sys-v1-wrapper.js"
+      } }
+    </script>
+  </head>
+  <body>
+    <canvas id="patachon-canvas" tabindex="0"></canvas>
+    <div id="patachon-status">Loading Patachon…</div>
+    <div id="patachon-error"></div>
+    <script>
+      // Keep the drawing buffer at CSS size * devicePixelRatio, like the native window.
+      const canvas = document.getElementById('patachon-canvas');
+      function resizeCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        const width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+        const height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
+        }
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+    </script>
+    <script type="module">
+      const status = document.getElementById('patachon-status');
+      const fail = (message) => {
+        const error = document.getElementById('patachon-error');
+        error.textContent = `Patachon could not start: ${message}`;
+        error.style.display = 'block';
+        status.remove();
+      };
+      if (!document.createElement('canvas').getContext('webgl2')) {
+        fail('this browser does not support WebGL2.');
+      } else {
+        try {
+          const { default: init } = await import('./patachon.js');
+          const { memory } = await import('imgui-sys-v1');
+          await init({ memory });
+          status.remove();
+        } catch (e) {
+          const message = String(e && (e.message || e));
+          // winit's web event loop throws to leave the start function.
+          if (message.includes('Using exceptions for control flow')) {
+            status.remove();
+          } else {
+            console.error('Patachon failed to start', e);
+            fail(message);
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

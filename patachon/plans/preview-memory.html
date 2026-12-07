@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preview layout and texture lifetime — Patachon</title><style>
+:root { color-scheme: dark light; }
+body { margin: 0; background: #10151b; color: #e4eaf0;
+       font: 16px/1.6 system-ui, sans-serif; }
+header { padding: 14px max(24px, calc((100% - 1100px)/2)); background: #1b2530;
+         position: sticky; top: 0; border-bottom: 1px solid #334353; }
+header a { margin-right: 24px; }
+main { max-width: 1100px; margin: 32px auto; padding: 0 24px 48px; overflow-wrap: anywhere; }
+a { color: #8ac5ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.25; scroll-margin-top: 80px; }
+img { max-width: 100%; height: auto; border-radius: 4px; }
+.node-thumbnail { width: 48px; height: 48px; vertical-align: middle; object-fit: contain; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { padding: 10px 12px; text-align: left; border: 1px solid #334353; }
+th { background: #1b2530; white-space: nowrap; }
+td:has(.node-thumbnail) { width: 48px; }
+tr:nth-child(even) { background: #151e27; }
+pre, code { background: #1b2530; font-size: 0.9em; border-radius: 4px; }
+code { padding: 2px 5px; }
+pre { padding: 16px; overflow-x: auto; }
+pre code { padding: 0; }
+blockquote { border-left: 3px solid #617991; margin-left: 0; padding-left: 20px; }
+@media (max-width: 650px) {
+  main { padding: 0 12px 32px; }
+  th, td { padding: 6px; }
+  header a { margin-right: 12px; }
+}
+</style></head><body><header><a href="../index.html">Home</a> <a href="../nodes/index.html">Node library</a> <a href="../guide.html">Guide</a></header><main><h1 id="preview-layout-and-texture-lifetime">Preview layout and texture lifetime</h1>
+<ol>
+<li>Use the complete 3D preview content area below its toolbar. Resize the color/depth targets to the displayed pixel dimensions and use that aspect ratio for projection; keep square procedural material targets and preserve the flat texture's proportions. Remove the texture-resolution text line.</li>
+<li>Evaluate complete dependency branches before unrelated sources. Count pass consumers, retain only the final output/material maps at full resolution, release intermediates after their last reader, and reuse matching-format targets through a bounded spare pool across evaluations. Keep small node previews, including PBR sphere cards.</li>
+<li>Display the renderer's allocated texture count and estimated GPU storage beside the MCP dot. Include pooled targets, node/palette previews, assets, framebuffer depth and mesh buffers; explain that driver, shader and ImGui overhead are excluded. Expose accounting in the graph API for verification.</li>
+<li>Show the node type and its palette thumbnail next to the name edit. Use a live preview for grouped/published nodes.</li>
+<li>Verify branch scheduling, duplicate consumers, retained outputs, rectangular camera rendering, allocation reuse across edits and resolution changes, native API regressions, and the running editor. Use an isolated editor without closing the user's instance; leave unrelated changes and library graphs untouched.</li>
+</ol>
+<p>Implemented and checked on Windows: workspace tests and strict Clippy, all 156 native GPU node regressions, existing live MCP/progressive-rendering checks, and wide/portrait captures. A 48-stage chain plus three PBR cards at 4096px peaked at two full-resolution pass targets and reused 50 targets; repeated edits kept allocation counts and bytes stable. Document reset released material/card/pool caches. Selected-node thumbnail/type/name layout was inspected in an isolated editor. macOS rendering remains unverified.</p></main></body></html>

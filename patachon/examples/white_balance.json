@@ -1,0 +1,60 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "checker",
+        "type_version": 1,
+        "params": {
+          "color_a": [
+            0.52,
+            0.5,
+            0.45,
+            1
+          ],
+          "color_b": [
+            0.2,
+            0.36,
+            0.62,
+            1
+          ],
+          "columns": 8.0,
+          "rows": 8.0
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "white_balance",
+        "type_version": 1,
+        "params": {
+          "source": 3200,
+          "space": "Linear",
+          "target": 6504,
+          "tint": 0.1
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

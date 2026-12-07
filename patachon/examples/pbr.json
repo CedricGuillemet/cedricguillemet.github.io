@@ -1,0 +1,118 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "pbr",
+        "type_version": 1,
+        "params": {
+          "base_color": [
+            0.2,
+            0.41,
+            0.69
+          ],
+          "base_diffuse_roughness": 0.0,
+          "base_metalness": 0.3,
+          "base_weight": 1.0,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "coat_darkening": 1.0,
+          "coat_ior": 1.600000023841858,
+          "coat_roughness": 0.0,
+          "coat_roughness_anisotropy": 0.0,
+          "coat_weight": 0.3,
+          "emission_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "emission_luminance": 0.0,
+          "fuzz_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "fuzz_roughness": 0.5,
+          "fuzz_weight": 0.0,
+          "geometry_coat_normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geometry_coat_tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geometry_normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geometry_opacity": 1.0,
+          "geometry_tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geometry_thin_walled": false,
+          "specular_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "specular_ior": 1.5,
+          "specular_roughness": 0.30000001192092896,
+          "specular_roughness_anisotropy": 0.0,
+          "specular_weight": 1.0,
+          "subsurface_color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "subsurface_radius": 1.0,
+          "subsurface_radius_scale": [
+            1.0,
+            0.5,
+            0.25
+          ],
+          "subsurface_scatter_anisotropy": 0.0,
+          "subsurface_weight": 0.0,
+          "thin_film_ior": 1.399999976158142,
+          "thin_film_thickness": 0.5,
+          "thin_film_weight": 0.0,
+          "transmission_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "transmission_depth": 0.0,
+          "transmission_dispersion_abbe_number": 20.0,
+          "transmission_dispersion_scale": 0.0,
+          "transmission_scatter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "transmission_scatter_anisotropy": 0.0,
+          "transmission_weight": 0.0
+        },
+        "inputs": {},
+        "position": [
+          510.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

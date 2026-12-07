@@ -1,0 +1,65 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "radial_gradient",
+        "type_version": 1,
+        "params": {
+          "angle": 0.0,
+          "falloff": 1.0,
+          "mode": "Radial",
+          "radius": 0.68,
+          "x": 0.5,
+          "y": 0.5
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "gradient_map",
+        "type_version": 1,
+        "params": {
+          "high": [
+            1.0,
+            0.8600000143051147,
+            0.6200000047683716
+          ],
+          "low": [
+            0.03999999910593033,
+            0.05999999865889549,
+            0.14000000059604645
+          ],
+          "middle": [
+            0.2800000011920929,
+            0.3799999952316284,
+            0.6800000071525574
+          ],
+          "midpoint": 0.59,
+          "space": "OKLab"
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

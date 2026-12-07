@@ -1,0 +1,47 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "glsl",
+        "type_version": 1,
+        "params": {
+          "source": "vec4 material(vec2 uv){float shadow=0.25*uv.x+0.14*sin(uv.y*150.0);vec3 albedo=mix(vec3(.58,.34,.26),vec3(.28,.48,.56),smoothstep(.32,.68,uv.y));return vec4(albedo+shadow,1.0);}"
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "lighting_cancel",
+        "type_version": 1,
+        "params": {
+          "band": "Low frequencies",
+          "radius": 32,
+          "strength": 0.95,
+          "target": 0.51
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

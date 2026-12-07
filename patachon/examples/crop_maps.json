@@ -1,0 +1,90 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "checker",
+        "type_version": 1,
+        "params": {
+          "color_a": [
+            0.06,
+            0.26,
+            0.76,
+            1
+          ],
+          "color_b": [
+            0.95,
+            0.57,
+            0.13,
+            1
+          ],
+          "columns": 7,
+          "rows": 7
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "brick",
+        "type_version": 1,
+        "params": {
+          "bevel": 0.054999999701976776,
+          "columns": 7,
+          "mortar": 0.13,
+          "pattern": "Staggered",
+          "rows": 7
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          235.0
+        ]
+      },
+      "3": {
+        "id": 3,
+        "type": "crop_maps",
+        "type_version": 1,
+        "params": {
+          "angle": 27,
+          "background": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "format": "OpenGL",
+          "height": 0.82,
+          "normal_slot": "None",
+          "width": 0.58,
+          "x": 0.32,
+          "y": 0.56
+        },
+        "inputs": {
+          "a": {
+            "node": 1,
+            "port": "out"
+          },
+          "b": {
+            "node": 2,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 3,
+    "port": "a"
+  }
+}

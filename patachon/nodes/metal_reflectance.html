@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Metal Reflectance — Patachon</title><style>
+:root { color-scheme: dark light; }
+body { margin: 0; background: #10151b; color: #e4eaf0;
+       font: 16px/1.6 system-ui, sans-serif; }
+header { padding: 14px max(24px, calc((100% - 1100px)/2)); background: #1b2530;
+         position: sticky; top: 0; border-bottom: 1px solid #334353; }
+header a { margin-right: 24px; }
+main { max-width: 1100px; margin: 32px auto; padding: 0 24px 48px; overflow-wrap: anywhere; }
+a { color: #8ac5ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.25; scroll-margin-top: 80px; }
+img { max-width: 100%; height: auto; border-radius: 4px; }
+.node-thumbnail { width: 48px; height: 48px; vertical-align: middle; object-fit: contain; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { padding: 10px 12px; text-align: left; border: 1px solid #334353; }
+th { background: #1b2530; white-space: nowrap; }
+td:has(.node-thumbnail) { width: 48px; }
+tr:nth-child(even) { background: #151e27; }
+pre, code { background: #1b2530; font-size: 0.9em; border-radius: 4px; }
+code { padding: 2px 5px; }
+pre { padding: 16px; overflow-x: auto; }
+pre code { padding: 0; }
+blockquote { border-left: 3px solid #617991; margin-left: 0; padding-left: 20px; }
+@media (max-width: 650px) {
+  main { padding: 0 12px 32px; }
+  th, td { padding: 6px; }
+  header a { margin-right: 12px; }
+}
+</style></head><body><header><a href="../index.html">Home</a> <a href="index.html">Node library</a> <a href="../guide.html">Guide</a></header><main><h1 id="metal-reflectance">Metal Reflectance</h1>
+<p><a href="index.html">All built-in nodes</a> · <a href="category-material.html">Material</a></p>
+<p>Return a linear RGB normal-incidence reflectance swatch for a selected metal. Use it for base color at full metalness, or for specular color in a specular/glossiness material.</p>
+<p><img alt="Metal Reflectance node" src="images/metal_reflectance.png" /></p>
+<p><strong>Type:</strong> <code>metal_reflectance</code>. <strong>Inputs:</strong> none. <strong>Output:</strong> <code>out</code>.</p>
+<p>The presets decode the <a href="https://github.com/google/filament/blob/main/docs_src/src_mdbook/src/notes/material_properties.md#metallic-samples">Filament metallic sRGB samples</a> to linear RGB. They are approximate pure-metal starting points, not spectral optical constants. The node does not set metalness or roughness.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>metal</code></td>
+<td>choice</td>
+<td><code>"Gold"</code></td>
+<td>Choose an approximate pure-metal reflectance swatch based on the Filament metallic samples. Choices: <code>Gold</code>, <code>Silver</code>, <code>Aluminum</code>, <code>Iron</code>, <code>Copper</code>, <code>Titanium</code>, <code>Platinum</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="example">Example</h2>
+<p><a href="../examples/metal_reflectance.json">Open the editable example graph</a> in Patachon.</p>
+<p><img alt="Example graph for Metal Reflectance" src="images/metal_reflectance-graph.png" /></p>
+<p><img alt="Rendered output from Metal Reflectance" src="images/metal_reflectance-output.png" /></p></main></body></html>

@@ -1,0 +1,68 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "glsl",
+        "type_version": 1,
+        "params": {
+          "source": "vec4 material(vec2 uv){float ao=0.28+0.72*smoothstep(0.04,0.42,abs(uv.x-0.5));return vec4(vec3(ao),1.0);}"
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          315.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "glsl",
+        "type_version": 1,
+        "params": {
+          "source": "vec4 material(vec2 uv){float grain=0.82+0.18*sin(uv.x*56.0)*sin(uv.y*72.0);vec3 albedo=mix(vec3(.49,.14,.05),vec3(.08,.32,.52),smoothstep(.42,.58,uv.y));return vec4(albedo*grain*texture(input_a,uv).r,1.0);}"
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          235.0,
+          20.0
+        ]
+      },
+      "3": {
+        "id": 3,
+        "type": "ao_cancellation",
+        "type_version": 1,
+        "params": {
+          "max_gain": 4,
+          "saturation": 0.0,
+          "strength": 0.86
+        },
+        "inputs": {
+          "ao": {
+            "node": 1,
+            "port": "out"
+          },
+          "base_color": {
+            "node": 2,
+            "port": "out"
+          }
+        },
+        "position": [
+          470.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 3,
+    "port": "out"
+  }
+}

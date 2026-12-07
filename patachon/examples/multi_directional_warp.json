@@ -1,0 +1,72 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "weave",
+        "type_version": 1,
+        "params": {
+          "columns": 10,
+          "relief": 0.699999988079071,
+          "rows": 10,
+          "width": 0.7400000095367432
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "fractal_noise",
+        "type_version": 1,
+        "params": {
+          "gain": 0.550000011920929,
+          "lacunarity": 2.0,
+          "octaves": 5.0,
+          "profile": "Clouds",
+          "scale": 5,
+          "seed": 0.0
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          235.0
+        ]
+      },
+      "3": {
+        "id": 3,
+        "type": "multi_directional_warp",
+        "type_version": 1,
+        "params": {
+          "angle": 18,
+          "axes": "Four",
+          "mode": "Max",
+          "strength": 0.11
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          },
+          "intensity_map": {
+            "node": 2,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 3,
+    "port": "out"
+  }
+}

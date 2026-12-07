@@ -1,0 +1,74 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "fractal_noise",
+        "type_version": 1,
+        "params": {
+          "angle": 0.0,
+          "anisotropy": 0.0,
+          "disorder": 0.0,
+          "gain": 0.550000011920929,
+          "lacunarity": 2.0,
+          "octaves": 2,
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "phase": 0.0,
+          "profile": "Fractal Sum",
+          "scale": 9,
+          "seed": 71
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          305.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "glsl",
+        "type_version": 1,
+        "params": {
+          "source": "vec4 material(vec2 uv){return vec4(mix(vec3(.16,.07,.37),vec3(.93,.65,.15),uv.x)*(.55+.45*sin(uv.y*7.0)*sin(uv.y*7.0)),1);}"
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "3": {
+        "id": 3,
+        "type": "mosaic_warp",
+        "type_version": 1,
+        "params": {
+          "radius": 28,
+          "steps": 12,
+          "strength": 1.0
+        },
+        "inputs": {
+          "driver": {
+            "node": 1,
+            "port": "out"
+          },
+          "in": {
+            "node": 2,
+            "port": "out"
+          }
+        },
+        "position": [
+          300.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 3,
+    "port": "out"
+  }
+}

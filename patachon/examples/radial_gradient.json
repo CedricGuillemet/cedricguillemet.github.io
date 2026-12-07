@@ -1,0 +1,31 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "radial_gradient",
+        "type_version": 1,
+        "params": {
+          "angle": -35,
+          "falloff": 1.35,
+          "mode": "Circular",
+          "radius": 0.5,
+          "x": 0.5,
+          "y": 0.5
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

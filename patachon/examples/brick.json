@@ -1,0 +1,30 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "brick",
+        "type_version": 1,
+        "params": {
+          "bevel": 0.11,
+          "columns": 5,
+          "mortar": 0.13,
+          "pattern": "Staggered",
+          "rows": 10
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

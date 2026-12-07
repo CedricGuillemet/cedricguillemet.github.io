@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Generators — Patachon</title><style>
+:root { color-scheme: dark light; }
+body { margin: 0; background: #10151b; color: #e4eaf0;
+       font: 16px/1.6 system-ui, sans-serif; }
+header { padding: 14px max(24px, calc((100% - 1100px)/2)); background: #1b2530;
+         position: sticky; top: 0; border-bottom: 1px solid #334353; }
+header a { margin-right: 24px; }
+main { max-width: 1100px; margin: 32px auto; padding: 0 24px 48px; overflow-wrap: anywhere; }
+a { color: #8ac5ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.25; scroll-margin-top: 80px; }
+img { max-width: 100%; height: auto; border-radius: 4px; }
+.node-thumbnail { width: 48px; height: 48px; vertical-align: middle; object-fit: contain; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { padding: 10px 12px; text-align: left; border: 1px solid #334353; }
+th { background: #1b2530; white-space: nowrap; }
+td:has(.node-thumbnail) { width: 48px; }
+tr:nth-child(even) { background: #151e27; }
+pre, code { background: #1b2530; font-size: 0.9em; border-radius: 4px; }
+code { padding: 2px 5px; }
+pre { padding: 16px; overflow-x: auto; }
+pre code { padding: 0; }
+blockquote { border-left: 3px solid #617991; margin-left: 0; padding-left: 20px; }
+@media (max-width: 650px) {
+  main { padding: 0 12px 32px; }
+  th, td { padding: 6px; }
+  header a { margin-right: 12px; }
+}
+</style></head><body><header><a href="../index.html">Home</a> <a href="index.html">Node library</a> <a href="../guide.html">Guide</a></header><main><h1 id="generators">Generators</h1>
+<p><a href="index.html">All built-in nodes</a></p>
+<table>
+<thead>
+<tr>
+<th>Thumbnail</th>
+<th>Node</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="volume_cells.html"><img src="images/volume_cells-thumb.png" alt="3D Cellular Noise" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="volume_cells.html">3D Cellular Noise</a></td>
+<td><a href="../examples/volume_cells.json">JSON</a> · <a href="images/volume_cells-graph.png">Graph</a> · <a href="images/volume_cells-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="volume_gradient.html"><img src="images/volume_gradient-thumb.png" alt="3D Linear Gradient" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="volume_gradient.html">3D Linear Gradient</a></td>
+<td><a href="../examples/volume_gradient.json">JSON</a> · <a href="images/volume_gradient-graph.png">Graph</a> · <a href="images/volume_gradient-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="volume_noise.html"><img src="images/volume_noise-thumb.png" alt="3D Noise" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="volume_noise.html">3D Noise</a></td>
+<td><a href="../examples/volume_noise.json">JSON</a> · <a href="images/volume_noise-graph.png">Graph</a> · <a href="images/volume_noise-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="volume_mask.html"><img src="images/volume_mask-thumb.png" alt="3D Volume Mask" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="volume_mask.html">3D Volume Mask</a></td>
+<td><a href="../examples/volume_mask.json">JSON</a> · <a href="images/volume_mask-graph.png">Graph</a> · <a href="images/volume_mask-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="anisotropic_noise.html"><img src="images/anisotropic_noise-thumb.png" alt="Anisotropic Noise" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="anisotropic_noise.html">Anisotropic Noise</a></td>
+<td><a href="../examples/anisotropic_noise.json">JSON</a> · <a href="images/anisotropic_noise-graph.png">Graph</a> · <a href="images/anisotropic_noise-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="arc_pavement.html"><img src="images/arc_pavement-thumb.png" alt="Arc Pavement" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="arc_pavement.html">Arc Pavement</a></td>
+<td><a href="../examples/arc_pavement.json">JSON</a> · <a href="images/arc_pavement-graph.png">Graph</a> · <a href="images/arc_pavement-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="axial_gradient.html"><img src="images/axial_gradient-thumb.png" alt="Axial Gradient" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="axial_gradient.html">Axial Gradient</a></td>
+<td><a href="../examples/axial_gradient.json">JSON</a> · <a href="images/axial_gradient-graph.png">Graph</a> · <a href="images/axial_gradient-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="blackbody.html"><img src="images/blackbody-thumb.png" alt="Blackbody" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="blackbody.html">Blackbody</a></td>
+<td><a href="../examples/blackbody.json">JSON</a> · <a href="images/blackbody-graph.png">Graph</a> · <a href="images/blackbody-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="blue_noise.html"><img src="images/blue_noise-thumb.png" alt="Blue Noise" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="blue_noise.html">Blue Noise</a></td>
+<td><a href="../examples/blue_noise.json">JSON</a> · <a href="images/blue_noise-graph.png">Graph</a> · <a href="images/blue_noise-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="brick.html"><img src="images/brick-thumb.png" alt="Brick" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="brick.html">Brick</a></td>
+<td><a href="../examples/brick.json">JSON</a> · <a href="images/brick-graph.png">Graph</a> · <a href="images/brick-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="caustics.html"><img src="images/caustics-thumb.png" alt="Caustics" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="caustics.html">Caustics</a></td>
+<td><a href="../examples/caustics.json">JSON</a> · <a href="images/caustics-graph.png">Graph</a> · <a href="images/caustics-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="cell_scatter.html"><img src="images/cell_scatter-thumb.png" alt="Cell Scatter" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="cell_scatter.html">Cell Scatter</a></td>
+<td><a href="../examples/cell_scatter.json">JSON</a> · <a href="images/cell_scatter-graph.png">Graph</a> · <a href="images/cell_scatter-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="cellular_pattern.html"><img src="images/cellular_pattern-thumb.png" alt="Cellular Pattern" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="cellular_pattern.html">Cellular Pattern</a></td>
+<td><a href="../examples/cellular_pattern.json">JSON</a> · <a href="images/cellular_pattern-graph.png">Graph</a> · <a href="images/cellular_pattern-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="checker.html"><img src="images/checker-thumb.png" alt="Checker" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="checker.html">Checker</a></td>
+<td><a href="../examples/checker.json">JSON</a> · <a href="images/checker-graph.png">Graph</a> · <a href="images/checker-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="crystal_noise.html"><img src="images/crystal_noise-thumb.png" alt="Crystal Noise" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="crystal_noise.html">Crystal Noise</a></td>
+<td><a href="../examples/crystal_noise.json">JSON</a> · <a href="images/crystal_noise-graph.png">Graph</a> · <a href="images/crystal_noise-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="directional_noise.html"><img src="images/directional_noise-thumb.png" alt="Directional Noise" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="directional_noise.html">Directional Noise</a></td>
+<td><a href="../examples/directional_noise.json">JSON</a> · <a href="images/directional_noise-graph.png">Graph</a> · <a href="images/directional_noise-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="fiber_strands.html"><img src="images/fiber_strands-thumb.png" alt="Fiber Strands" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="fiber_strands.html">Fiber Strands</a></td>
+<td><a href="../examples/fiber_strands.json">JSON</a> · <a href="images/fiber_strands-graph.png">Graph</a> · <a href="images/fiber_strands-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="fractal_noise.html"><img src="images/fractal_noise-thumb.png" alt="Fractal Noise" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="fractal_noise.html">Fractal Noise</a></td>
+<td><a href="../examples/fractal_noise.json">JSON</a> · <a href="images/fractal_noise-graph.png">Graph</a> · <a href="images/fractal_noise-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="gaussian_noise.html"><img src="images/gaussian_noise-thumb.png" alt="Gaussian Noise" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="gaussian_noise.html">Gaussian Noise</a></td>
+<td><a href="../examples/gaussian_noise.json">JSON</a> · <a href="images/gaussian_noise-graph.png">Graph</a> · <a href="images/gaussian_noise-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="gaussian_pattern.html"><img src="images/gaussian_pattern-thumb.png" alt="Gaussian Pattern" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="gaussian_pattern.html">Gaussian Pattern</a></td>
+<td><a href="../examples/gaussian_pattern.json">JSON</a> · <a href="images/gaussian_pattern-graph.png">Graph</a> · <a href="images/gaussian_pattern-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="hex_cells.html"><img src="images/hex_cells-thumb.png" alt="Hexagonal Cells" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="hex_cells.html">Hexagonal Cells</a></td>
+<td><a href="../examples/hex_cells.json">JSON</a> · <a href="images/hex_cells-graph.png">Graph</a> · <a href="images/hex_cells-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="linear_gradient.html"><img src="images/linear_gradient-thumb.png" alt="Linear Gradient" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="linear_gradient.html">Linear Gradient</a></td>
+<td><a href="../examples/linear_gradient.json">JSON</a> · <a href="images/linear_gradient-graph.png">Graph</a> · <a href="images/linear_gradient-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="mesh_blocks.html"><img src="images/mesh_blocks-thumb.png" alt="Mesh Blocks" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="mesh_blocks.html">Mesh Blocks</a></td>
+<td><a href="../examples/mesh_blocks.json">JSON</a> · <a href="images/mesh_blocks-graph.png">Graph</a> · <a href="images/mesh_blocks-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="noise.html"><img src="images/noise-thumb.png" alt="Noise" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="noise.html">Noise</a></td>
+<td><a href="../examples/noise.json">JSON</a> · <a href="images/noise-graph.png">Graph</a> · <a href="images/noise-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="plasma.html"><img src="images/plasma-thumb.png" alt="Plasma" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="plasma.html">Plasma</a></td>
+<td><a href="../examples/plasma.json">JSON</a> · <a href="images/plasma-graph.png">Graph</a> · <a href="images/plasma-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="polygon_slices.html"><img src="images/polygon_slices-thumb.png" alt="Polygon Slices" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="polygon_slices.html">Polygon Slices</a></td>
+<td><a href="../examples/polygon_slices.json">JSON</a> · <a href="images/polygon_slices-graph.png">Graph</a> · <a href="images/polygon_slices-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="radial_gradient.html"><img src="images/radial_gradient-thumb.png" alt="Radial Gradient" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="radial_gradient.html">Radial Gradient</a></td>
+<td><a href="../examples/radial_gradient.json">JSON</a> · <a href="images/radial_gradient-graph.png">Graph</a> · <a href="images/radial_gradient-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="scratches.html"><img src="images/scratches-thumb.png" alt="Scratches" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="scratches.html">Scratches</a></td>
+<td><a href="../examples/scratches.json">JSON</a> · <a href="images/scratches-graph.png">Graph</a> · <a href="images/scratches-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="shape.html"><img src="images/shape-thumb.png" alt="Shape" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="shape.html">Shape</a></td>
+<td><a href="../examples/shape.json">JSON</a> · <a href="images/shape-graph.png">Graph</a> · <a href="images/shape-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="sine.html"><img src="images/sine-thumb.png" alt="Sine" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="sine.html">Sine</a></td>
+<td><a href="../examples/sine.json">JSON</a> · <a href="images/sine-graph.png">Graph</a> · <a href="images/sine-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="solid.html"><img src="images/solid-thumb.png" alt="Solid Color" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="solid.html">Solid Color</a></td>
+<td><a href="../examples/solid.json">JSON</a> · <a href="images/solid-graph.png">Graph</a> · <a href="images/solid-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="stamp_scatter.html"><img src="images/stamp_scatter-thumb.png" alt="Stamp Scatter" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="stamp_scatter.html">Stamp Scatter</a></td>
+<td><a href="../examples/stamp_scatter.json">JSON</a> · <a href="images/stamp_scatter-graph.png">Graph</a> · <a href="images/stamp_scatter-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="star.html"><img src="images/star-thumb.png" alt="Star" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="star.html">Star</a></td>
+<td><a href="../examples/star.json">JSON</a> · <a href="images/star-graph.png">Graph</a> · <a href="images/star-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="starburst.html"><img src="images/starburst-thumb.png" alt="Starburst" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="starburst.html">Starburst</a></td>
+<td><a href="../examples/starburst.json">JSON</a> · <a href="images/starburst-graph.png">Graph</a> · <a href="images/starburst-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="stripes.html"><img src="images/stripes-thumb.png" alt="Stripes" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="stripes.html">Stripes</a></td>
+<td><a href="../examples/stripes.json">JSON</a> · <a href="images/stripes-graph.png">Graph</a> · <a href="images/stripes-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="tile_pattern.html"><img src="images/tile_pattern-thumb.png" alt="Tile Pattern" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="tile_pattern.html">Tile Pattern</a></td>
+<td><a href="../examples/tile_pattern.json">JSON</a> · <a href="images/tile_pattern-graph.png">Graph</a> · <a href="images/tile_pattern-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="triangle_grid.html"><img src="images/triangle_grid-thumb.png" alt="Triangle Grid" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="triangle_grid.html">Triangle Grid</a></td>
+<td><a href="../examples/triangle_grid.json">JSON</a> · <a href="images/triangle_grid-graph.png">Graph</a> · <a href="images/triangle_grid-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="waveform.html"><img src="images/waveform-thumb.png" alt="Waveform" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="waveform.html">Waveform</a></td>
+<td><a href="../examples/waveform.json">JSON</a> · <a href="images/waveform-graph.png">Graph</a> · <a href="images/waveform-output.png">Output</a></td>
+</tr>
+<tr>
+<td><a href="weave.html"><img src="images/weave-thumb.png" alt="Weave" width="48" height="48" class="node-thumbnail"></a></td>
+<td><a href="weave.html">Weave</a></td>
+<td><a href="../examples/weave.json">JSON</a> · <a href="images/weave-graph.png">Graph</a> · <a href="images/weave-output.png">Output</a></td>
+</tr>
+</tbody>
+</table></main></body></html>

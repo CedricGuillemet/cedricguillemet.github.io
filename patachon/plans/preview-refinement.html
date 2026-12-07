@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Displaced preview, lighting, and progressive generation — Patachon</title><style>
+:root { color-scheme: dark light; }
+body { margin: 0; background: #10151b; color: #e4eaf0;
+       font: 16px/1.6 system-ui, sans-serif; }
+header { padding: 14px max(24px, calc((100% - 1100px)/2)); background: #1b2530;
+         position: sticky; top: 0; border-bottom: 1px solid #334353; }
+header a { margin-right: 24px; }
+main { max-width: 1100px; margin: 32px auto; padding: 0 24px 48px; overflow-wrap: anywhere; }
+a { color: #8ac5ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.25; scroll-margin-top: 80px; }
+img { max-width: 100%; height: auto; border-radius: 4px; }
+.node-thumbnail { width: 48px; height: 48px; vertical-align: middle; object-fit: contain; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { padding: 10px 12px; text-align: left; border: 1px solid #334353; }
+th { background: #1b2530; white-space: nowrap; }
+td:has(.node-thumbnail) { width: 48px; }
+tr:nth-child(even) { background: #151e27; }
+pre, code { background: #1b2530; font-size: 0.9em; border-radius: 4px; }
+code { padding: 2px 5px; }
+pre { padding: 16px; overflow-x: auto; }
+pre code { padding: 0; }
+blockquote { border-left: 3px solid #617991; margin-left: 0; padding-left: 20px; }
+@media (max-width: 650px) {
+  main { padding: 0 12px 32px; }
+  th, td { padding: 6px; }
+  header a { margin-right: 12px; }
+}
+</style></head><body><header><a href="../index.html">Home</a> <a href="../nodes/index.html">Node library</a> <a href="../guide.html">Guide</a></header><main><h1 id="displaced-preview-lighting-and-progressive-generation">Displaced preview, lighting, and progressive generation</h1>
+<ol>
+<li>Displace preview vertices along their normals using the selected material's height channel. Use a neutral height of 0.5, adjustable strength, and denser built-in meshes; flat 2D mode remains unchanged. Imported meshes use their existing geometry.</li>
+<li>Add persistent preview controls for a directional light: enable, direction, color, intensity, and shadow softness. Render the displaced geometry into a directional depth map and filter its shadow on the world-space curved grid.</li>
+<li>Evaluate edited graphs at 1024 square, then 2048 after one idle second, then 4096 after another idle second. Reset refinement on material changes, not camera movements. Wake the event loop on refinement deadlines, keep native API regression rendering at 256, and report actual texture dimensions.</li>
+<li>Build an original brown cliff granite material from the public visual reference, using procedural nodes and editable color, height, roughness, normal, and AO channels. Save <code>library/Large Cliff Brown Granite.json</code> without embedding third-party images or proprietary graphs.</li>
+<li>Replace commit-hash release names with <code>0.1.0</code>-style tags. The first numbered release is 0.1.0; each new successful main revision increments the middle component, with major and patch remaining zero. Reruns reuse the existing release for that revision.</li>
+<li>Validate options compatibility, displacement/light rendering, refinement timing and true output sizes, existing node render regressions, and the granite graph. Build a fresh Windows release and package its examples with a quick-start guide. Do not stop the user's running editor or commit unrelated files.</li>
+</ol></main></body></html>

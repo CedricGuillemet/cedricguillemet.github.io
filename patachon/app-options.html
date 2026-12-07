@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Application options API — Patachon</title><style>
+:root { color-scheme: dark light; }
+body { margin: 0; background: #10151b; color: #e4eaf0;
+       font: 16px/1.6 system-ui, sans-serif; }
+header { padding: 14px max(24px, calc((100% - 1100px)/2)); background: #1b2530;
+         position: sticky; top: 0; border-bottom: 1px solid #334353; }
+header a { margin-right: 24px; }
+main { max-width: 1100px; margin: 32px auto; padding: 0 24px 48px; overflow-wrap: anywhere; }
+a { color: #8ac5ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.25; scroll-margin-top: 80px; }
+img { max-width: 100%; height: auto; border-radius: 4px; }
+.node-thumbnail { width: 48px; height: 48px; vertical-align: middle; object-fit: contain; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { padding: 10px 12px; text-align: left; border: 1px solid #334353; }
+th { background: #1b2530; white-space: nowrap; }
+td:has(.node-thumbnail) { width: 48px; }
+tr:nth-child(even) { background: #151e27; }
+pre, code { background: #1b2530; font-size: 0.9em; border-radius: 4px; }
+code { padding: 2px 5px; }
+pre { padding: 16px; overflow-x: auto; }
+pre code { padding: 0; }
+blockquote { border-left: 3px solid #617991; margin-left: 0; padding-left: 20px; }
+@media (max-width: 650px) {
+  main { padding: 0 12px 32px; }
+  th, td { padding: 6px; }
+  header a { margin-right: 12px; }
+}
+</style></head><body><header><a href="index.html">Home</a> <a href="nodes/index.html">Node library</a> <a href="guide.html">Guide</a></header><main><h1 id="application-options-api">Application options API</h1>
+<p>Use the MCP tools <code>get_app_options</code> and <code>set_app_options</code> to read and change
+the running Patachon editor. Pass only the fields you want to change, for example:</p>
+<pre><code class="language-json">{
+  &quot;windows&quot;: {&quot;palette&quot;: false, &quot;script&quot;: true},
+  &quot;colors&quot;: {&quot;active_title&quot;: [0.25, 0.5, 0.75, 1]},
+  &quot;preview_3d&quot;: {&quot;mesh&quot;: &quot;sphere&quot;, &quot;show_grid&quot;: true, &quot;grid_line_thickness&quot;: 2}
+}
+</code></pre>
+<p>The tools return the full option object. The setter applies and saves the
+whole patch, or reports an error without applying any of it. Options are not
+part of the material's undo history.</p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>windows</code></td>
+<td><code>graph</code>, <code>palette</code>, <code>properties</code>, <code>preview</code>, <code>logger</code>, <code>script</code> (booleans)</td>
+</tr>
+<tr>
+<td><code>colors</code></td>
+<td><code>window</code>, <code>popup</code>, <code>title</code>, <code>active_title</code>, <code>text</code>, <code>button</code> (RGBA arrays, each component 0–1)</td>
+</tr>
+<tr>
+<td><code>preview_3d</code></td>
+<td><code>mesh</code> (<code>plane</code>, <code>sphere</code>, <code>box</code>, <code>flat</code>, or <code>suzanne</code>); <code>show_grid</code> (boolean); <code>grid_color</code>, <code>grid_fill_color</code> (RGB arrays, each component 0–1); <code>grid_line_thickness</code> (width multiplier 0.5–5); <code>height_scale</code> (normal displacement strength 0–1); <code>light</code> (object below)</td>
+</tr>
+<tr>
+<td><code>preview_3d.light</code></td>
+<td><code>enabled</code>, <code>shadows</code> (booleans); <code>direction</code> (nonzero world-space XYZ towards the light, each component -1–1); <code>color</code> (RGB 0–1); <code>intensity</code> (0–4); <code>softness</code> (shadow filter radius 0–8 texels)</td>
+</tr>
+<tr>
+<td><code>mcp_enabled</code></td>
+<td>Boolean, defaults to <code>true</code>; enables the loopback MCP server</td>
+</tr>
+</tbody>
+</table>
+<p>Setting <code>mcp_enabled</code> to <code>false</code> allows the current call to reply before the
+server shuts down. It remains off after restart. Re-enable it using the
+editor's MCP indicator or, with the editor closed, set it to <code>true</code> through
+the native API and relaunch. The port is selected through <code>--mcp-port</code> or
+<code>PATACHON_MCP_PORT</code>, not <code>options.json</code>.</p>
+<p>Imported meshes, orbit, zoom, and the Options dialog itself are session-only.
+Importing a mesh does not change the saved built-in choice. Setting <code>mesh</code>
+explicitly switches the live preview back to that built-in mesh. <code>flat</code> is
+the 2D view; it does not render a grid even when <code>show_grid</code> is <code>true</code>.</p>
+<p><code>height_scale</code> displaces vertices by <code>(height - 0.5) * height_scale</code> along
+their normals. It uses the height channel of a selected multi-channel
+material output; ordinary single-channel graphs do not implicitly become
+height maps. Flat 2D mode is unchanged. Built-in meshes have dense geometry;
+imported glTF meshes keep their original vertex density. Use the lightbulb
+button in 3D Preview or Window &gt; Options &gt; 3D Preview to edit these controls.
+Disabling the directional light leaves ambient illumination and emission,
+and disables its grid shadow.</p>
+<p>The desktop evaluates material changes at 1024 square, then recomputes at
+2048 after one idle second and 4096 after another. Camera and lighting edits
+do not restart refinement. The preview window and MCP <code>get_graph.rendering</code>
+show the actual target size. <code>render_preview</code> accepts up to 4096 pixels;
+<code>view: true</code> captures the 3D view (768 native pixels), not a material texture.
+Requests larger than the current image are resized; wait for the desired
+generation size to read true high-resolution material pixels. Native node
+API rendering remains at 256 pixels for compatibility.</p>
+<p>The native bindings use the same JSON object and validation rules but
+operate on <strong>persisted options only</strong>:</p>
+<ul>
+<li>C: <code>pata_app_get_options_json()</code> and <code>pata_app_set_options_json(json_patch)</code>.
+  Free the getter's returned string with <code>pata_string_free</code>. The setter
+  returns <code>1</code> on success, or <code>0</code> with details in <code>pata_last_error()</code>.</li>
+<li>Python: <code>patachon.get_app_options()</code> returns a dictionary and
+  <code>patachon.set_app_options(patch)</code> takes a dictionary.</li>
+<li>Lua: <code>get_app_options_json()</code> returns a JSON string and
+  <code>set_app_options_json(patch_json)</code> takes a JSON string and returns <code>true</code>.
+  Both return <code>nil, message</code> on failure and live under the <code>patachon</code>
+  namespace in <code>require("patachon_lua")</code>.</li>
+</ul>
+<p>Close the editor before making native writes and avoid concurrent writers in
+separate processes. The editor loads these settings at startup, does not
+watch the file, and may overwrite external changes if still running. Set
+<code>PATACHON_CONFIG_DIR</code> before launch or before calling the native bindings to
+select a different configuration directory. Reading a missing file returns
+defaults and does not create it.</p></main></body></html>

@@ -1,0 +1,63 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "checker",
+        "type_version": 1,
+        "params": {
+          "color_a": [
+            0.2,
+            0.37,
+            0.08,
+            1
+          ],
+          "color_b": [
+            0.85,
+            0.7,
+            0.31,
+            1
+          ],
+          "columns": 5,
+          "rows": 5
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "material_transform",
+        "type_version": 1,
+        "params": {
+          "angle": 24,
+          "boundary": "Repeat",
+          "format": "OpenGL",
+          "scale_x": 0.62,
+          "scale_y": 0.78,
+          "x": 0.0,
+          "y": 0.0
+        },
+        "inputs": {
+          "base_color": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "base_color"
+  }
+}

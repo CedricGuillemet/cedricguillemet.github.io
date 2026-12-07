@@ -1,0 +1,29 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "gaussian_pattern",
+        "type_version": 1,
+        "params": {
+          "columns": 4,
+          "rows": 3,
+          "sigma_x": 0.15,
+          "sigma_y": 0.22
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

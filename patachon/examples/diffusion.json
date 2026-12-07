@@ -1,0 +1,63 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "glsl",
+        "type_version": 1,
+        "params": {
+          "source": "vec4 material(vec2 uv){return vec4(mix(vec3(.84,.11,.27),vec3(.11,.55,.86),step(.5,uv.x)),1);}"
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "glsl",
+        "type_version": 1,
+        "params": {
+          "source": "vec4 material(vec2 uv){float d=min(length(uv-vec2(.29,.36)),length(uv-vec2(.71,.64)));return vec4(vec3(float(d<.09)),1);}"
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          230.0
+        ]
+      },
+      "3": {
+        "id": 3,
+        "type": "diffusion",
+        "type_version": 1,
+        "params": {
+          "distance": 0.46,
+          "iterations": 24.0,
+          "mode": "Color"
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          },
+          "mask": {
+            "node": 2,
+            "port": "out"
+          }
+        },
+        "position": [
+          238.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 3,
+    "port": "out"
+  }
+}

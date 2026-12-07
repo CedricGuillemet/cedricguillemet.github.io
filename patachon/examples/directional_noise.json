@@ -1,0 +1,35 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "directional_noise",
+        "type_version": 1,
+        "params": {
+          "angle": 34,
+          "jitter": 0.699999988079071,
+          "length": 1.25,
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "profile": "Fibers",
+          "scale": 15.0,
+          "seed": 65,
+          "spread": 7,
+          "width": 0.22
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "cell_scatter",
+        "type_version": 1,
+        "params": {
+          "jitter": 0.75,
+          "profile": "Gaussian",
+          "radius": 0.57,
+          "scale": 10,
+          "seed": 35,
+          "variation": 0.6
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

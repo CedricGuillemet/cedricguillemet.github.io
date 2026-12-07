@@ -1,0 +1,74 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "tile_pattern",
+        "type_version": 1,
+        "params": {
+          "columns": 6,
+          "jitter": 0.0,
+          "pattern": "Rectangle",
+          "rotation": 0.0,
+          "rows": 6,
+          "seed": 0.0,
+          "size": 0.74,
+          "skip": 0.0,
+          "split": 0.5
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "flood_fill",
+        "type_version": 1,
+        "params": {
+          "connectivity": "Edges",
+          "threshold": 0.5
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      },
+      "3": {
+        "id": 3,
+        "type": "region_coordinates",
+        "type_version": 1,
+        "params": {
+          "angle": 20,
+          "mode": "Gradient",
+          "seed": 0.0,
+          "variation": 160
+        },
+        "inputs": {
+          "labels": {
+            "node": 2,
+            "port": "out"
+          }
+        },
+        "position": [
+          472.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 3,
+    "port": "out"
+  }
+}

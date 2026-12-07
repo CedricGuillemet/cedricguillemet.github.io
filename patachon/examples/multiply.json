@@ -1,0 +1,89 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "multiply",
+        "type_version": 1,
+        "params": {},
+        "inputs": {
+          "base": {
+            "node": 2,
+            "port": "out"
+          },
+          "top": {
+            "node": 4,
+            "port": "out"
+          }
+        },
+        "position": [
+          510.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "solid",
+        "type_version": 1,
+        "params": {
+          "color": [
+            0.1,
+            0.25,
+            0.72,
+            1
+          ]
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "3": {
+        "id": 3,
+        "type": "shape",
+        "type_version": 1,
+        "params": {
+          "height": 0.550000011920929,
+          "radius": 0.07999999821186066,
+          "shape": "Rectangle",
+          "sides": 6.0,
+          "softness": 0.004999999888241291,
+          "width": 0.6499999761581421,
+          "x": 0.5,
+          "y": 0.5
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          245.0
+        ]
+      },
+      "4": {
+        "id": 4,
+        "type": "glsl",
+        "type_version": 1,
+        "params": {
+          "source": "vec4 material(vec2 uv) { return vec4(0.85, 0.32, 0.12, 0.85 * texture(input_a, uv).r); }"
+        },
+        "inputs": {
+          "in": {
+            "node": 3,
+            "port": "out"
+          }
+        },
+        "position": [
+          238.0,
+          245.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

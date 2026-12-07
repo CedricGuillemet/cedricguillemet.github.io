@@ -1,0 +1,68 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "noise",
+        "type_version": 1,
+        "params": {
+          "noise": "Perlin",
+          "octaves": 4.0,
+          "scale": 7.0,
+          "seed": 0.0
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "brick",
+        "type_version": 1,
+        "params": {
+          "bevel": 0.054999999701976776,
+          "columns": 4.0,
+          "mortar": 0.07999999821186066,
+          "pattern": "Staggered",
+          "rows": 8.0
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          235.0
+        ]
+      },
+      "3": {
+        "id": 3,
+        "type": "switch",
+        "type_version": 1,
+        "params": {
+          "source": "B"
+        },
+        "inputs": {
+          "a": {
+            "node": 1,
+            "port": "out"
+          },
+          "b": {
+            "node": 2,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 3,
+    "port": "out"
+  }
+}

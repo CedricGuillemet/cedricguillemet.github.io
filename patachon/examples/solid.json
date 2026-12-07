@@ -1,0 +1,31 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "solid",
+        "type_version": 1,
+        "params": {
+          "color": [
+            0.11999999731779099,
+            0.44999998807907104,
+            0.8199999928474426,
+            1.0
+          ]
+        },
+        "inputs": {},
+        "position": [
+          510.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

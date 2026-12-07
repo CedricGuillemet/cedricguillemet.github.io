@@ -1,0 +1,45 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "normalize",
+        "type_version": 1,
+        "params": {
+          "strength": 0.18
+        },
+        "inputs": {
+          "in": {
+            "node": 2,
+            "port": "out"
+          }
+        },
+        "position": [
+          510.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "sine",
+        "type_version": 1,
+        "params": {
+          "frequency": 3.0,
+          "orientation": 45
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

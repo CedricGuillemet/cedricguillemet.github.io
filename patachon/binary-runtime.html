@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code export: embedded C texture runtime — Patachon</title><style>
+:root { color-scheme: dark light; }
+body { margin: 0; background: #10151b; color: #e4eaf0;
+       font: 16px/1.6 system-ui, sans-serif; }
+header { padding: 14px max(24px, calc((100% - 1100px)/2)); background: #1b2530;
+         position: sticky; top: 0; border-bottom: 1px solid #334353; }
+header a { margin-right: 24px; }
+main { max-width: 1100px; margin: 32px auto; padding: 0 24px 48px; overflow-wrap: anywhere; }
+a { color: #8ac5ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.25; scroll-margin-top: 80px; }
+img { max-width: 100%; height: auto; border-radius: 4px; }
+.node-thumbnail { width: 48px; height: 48px; vertical-align: middle; object-fit: contain; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { padding: 10px 12px; text-align: left; border: 1px solid #334353; }
+th { background: #1b2530; white-space: nowrap; }
+td:has(.node-thumbnail) { width: 48px; }
+tr:nth-child(even) { background: #151e27; }
+pre, code { background: #1b2530; font-size: 0.9em; border-radius: 4px; }
+code { padding: 2px 5px; }
+pre { padding: 16px; overflow-x: auto; }
+pre code { padding: 0; }
+blockquote { border-left: 3px solid #617991; margin-left: 0; padding-left: 20px; }
+@media (max-width: 650px) {
+  main { padding: 0 12px 32px; }
+  th, td { padding: 6px; }
+  header a { margin-right: 12px; }
+}
+</style></head><body><header><a href="index.html">Home</a> <a href="nodes/index.html">Node library</a> <a href="guide.html">Guide</a></header><main><h1 id="code-export-embedded-c-texture-runtime">Code export: embedded C texture runtime</h1>
+<p><strong>Edit &gt; Export code</strong> turns one or more material JSON files (usually from <code>library/</code>) into a small, self-contained C program for size-limited targets such as 64 KB demos. The generated code produces the final textures on the GPU at startup. Neither the editor nor the JSON is embedded: the graphs are pre-evaluated into a compact list of shader passes and baked constants.</p>
+<h2 id="generated-files">Generated files</h2>
+<p>Exports are written to the chosen folder. The Edit menu asks for the material files and then the output folder (both pickers open in the current document's folder). The MCP tool writes to <code>tests/export</code> when <code>output_dir</code> is omitted. The repository's sample export is in <code>tests/export</code>.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>patachon.h</code></td>
+<td>Configuration and public API: <code>PTC_SIZE</code>, <code>PTC_TEXTURE_COUNT</code>, one <code>&lt;STEM&gt;_TEXTURE&lt;i&gt;</code> index per exported texture, and one <code>PTC_OP_&lt;n&gt;</code> switch (0/1) per node shader.</td>
+</tr>
+<tr>
+<td><code>patachon.c</code></td>
+<td>Generic runtime: GL function loading, shader compilation, a fullscreen-quad pass executor and every node shader, each wrapped in <code>#if PTC_OP_&lt;n&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>patachon_data.h</code></td>
+<td>The baked byte program (<code>ptc_data</code>) and any GLSL Shader node sources.</td>
+</tr>
+<tr>
+<td><code>reference/</code></td>
+<td>PNG renders of each graph output, for comparing your integration.</td>
+</tr>
+</tbody>
+</table>
+<p>The runtime is the same for every export. Only the header switches and the data change: the exporter records which node shaders the graphs actually use and post-processes the header so unused shaders are stripped by the preprocessor. Texture indices follow the input file order. The graph output comes first (<code>HIVERSAIRE_07_TEXTURE0</code>), followed by any material maps it outputs (normal, AO, and so on).</p>
+<h2 id="using-it">Using it</h2>
+<pre><code class="language-c">#include &quot;patachon.h&quot;
+
+unsigned textures[PTC_TEXTURE_COUNT];
+/* A GL 3.3 core context must be current. load resolves GL function names. */
+if (patachon_generate(load, textures) != 0) { /* -1 missing function, -2 shader error, -3 bad data */ }
+glBindTexture(GL_TEXTURE_2D, textures[HIVERSAIRE_07_TEXTURE0]);
+</code></pre>
+<ul>
+<li><code>load</code> is your GL loader, for example <code>wglGetProcAddress</code> or <code>glfwGetProcAddress</code>. On Windows, GL 1.1 functions are not returned by <code>wglGetProcAddress</code>, so fall back to <code>GetProcAddress(opengl32)</code>.</li>
+<li><code>patachon.c</code> does not include any GL headers; it declares the functions it needs. Compile it as its own translation unit.</li>
+<li>The caller owns the returned textures. The runtime deletes all intermediate textures, framebuffers and programs before it returns.</li>
+<li>Textures are RGBA16F (or the format each pass recorded), <code>PTC_SIZE</code> square, with linear filtering and clamp-to-edge wrapping.</li>
+</ul>
+<h2 id="exporting-from-scripts-and-tools">Exporting from scripts and tools</h2>
+<ul>
+<li><strong>C API:</strong> <code>char *pata_export_code(const char *paths_json, const char *out_dir, uint32_t size)</code> returns a JSON report (free it with <code>pata_string_free</code>). <code>size</code> 0 means 1024.</li>
+<li><strong>Python:</strong> <code>patachon.export_code(["library/Hiversaire_07.json"], "tests/export", 1024)</code> returns a dict with these keys: <code>files</code>, <code>textures</code>, <code>ops</code>, <code>size</code>, <code>data_bytes</code>, <code>shader_bytes</code>, <code>texture_slots</code>, <code>commands</code>, <code>dropped_commands</code> and <code>warnings</code>.</li>
+<li><strong>Lua:</strong> <code>patachon.export_code(paths_vector, dir, size)</code> or <code>patachon.export_code_json('["a.json"]', dir, size)</code>; on error, both return <code>nil, message</code>.</li>
+<li><strong>MCP:</strong> the <code>export_code</code> tool takes <code>{ "paths": [...], "output_dir": "tests/export", "size": 1024 }</code> (output_dir and size are optional) and does not modify the live graph.</li>
+</ul>
+<p>Exporting needs a GL context. The C API creates a hidden headless one.</p>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li>Each graph is evaluated once in the editor's renderer with a recorder attached. Every node shader pass is captured: program, destination, sources, uniforms and blend state. So are clears, special passes (region bounds, caustics) and image inputs.</li>
+<li>The recorded passes are compiled: dead passes are removed, texture slots are reused based on liveness, and uniform values are packed as presence masks with nonzero floats only.</li>
+<li>Image inputs are embedded as RGBA8 data. Live GLSL Shader nodes are embedded as source.</li>
+<li>The header switches are generated from the set of node shaders that were used.</li>
+</ol>
+<h2 id="byte-format-ptc_data">Byte format (<code>ptc_data</code>)</h2>
+<ul>
+<li><strong>Slot table:</strong></li>
+<li>Slot count (u8).</li>
+<li>Per slot: a flags byte (bits 0–1 format: RGBA8, RGBA16F or RGBA32F; bit 2 means the slot has embedded data), a varint width, a varint height, then RGBA8 data if present.</li>
+<li><strong>Outputs:</strong> output count (u8), then one slot (u8) per output.</li>
+<li><strong>Commands,</strong> terminated by 255:</li>
+<li><code>0</code> draw: op, blend mode, flags, destination, sources, packed floats.</li>
+<li><code>1</code> surface uniforms.</li>
+<li><code>2</code> channel mask.</li>
+<li><code>3</code> GLSL Shader node.</li>
+<li><code>4</code> region bounds.</li>
+<li><code>5</code> caustics.</li>
+<li><code>6</code> clear.</li>
+</ul>
+<p>Packed floats come in groups of 8: a presence-mask byte, then the nonzero little-endian f32 values.</p>
+<h2 id="size-and-verification">Size and verification</h2>
+<p>For the two-graph sample in <code>tests/export</code> (Hiversaire_07 and granite_00), <code>patachon.obj</code> is about 44 KB unoptimized with MSVC, and the data is about 8 KB. Most of the code is shader text for the enabled nodes, so it compresses well with demo packers.</p>
+<p>Verified on Windows with a standalone WGL 3.3 core harness. The output is bit-identical to the editor's renders for all 14 library graphs and for all 157 <code>docs/examples</code> graphs, which cover every node. macOS has not been verified.</p></main></body></html>

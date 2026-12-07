@@ -1,0 +1,37 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "fractal_noise",
+        "type_version": 1,
+        "params": {
+          "angle": 35,
+          "anisotropy": 0.72,
+          "disorder": 1.25,
+          "gain": 0.64,
+          "lacunarity": 2.0,
+          "octaves": 5.0,
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "phase": 0.23,
+          "profile": "Billowed Clouds",
+          "scale": 6,
+          "seed": 21
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

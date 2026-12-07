@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Web build and github.io deployment — Patachon</title><style>
+:root { color-scheme: dark light; }
+body { margin: 0; background: #10151b; color: #e4eaf0;
+       font: 16px/1.6 system-ui, sans-serif; }
+header { padding: 14px max(24px, calc((100% - 1100px)/2)); background: #1b2530;
+         position: sticky; top: 0; border-bottom: 1px solid #334353; }
+header a { margin-right: 24px; }
+main { max-width: 1100px; margin: 32px auto; padding: 0 24px 48px; overflow-wrap: anywhere; }
+a { color: #8ac5ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.25; scroll-margin-top: 80px; }
+img { max-width: 100%; height: auto; border-radius: 4px; }
+.node-thumbnail { width: 48px; height: 48px; vertical-align: middle; object-fit: contain; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { padding: 10px 12px; text-align: left; border: 1px solid #334353; }
+th { background: #1b2530; white-space: nowrap; }
+td:has(.node-thumbnail) { width: 48px; }
+tr:nth-child(even) { background: #151e27; }
+pre, code { background: #1b2530; font-size: 0.9em; border-radius: 4px; }
+code { padding: 2px 5px; }
+pre { padding: 16px; overflow-x: auto; }
+pre code { padding: 0; }
+blockquote { border-left: 3px solid #617991; margin-left: 0; padding-left: 20px; }
+@media (max-width: 650px) {
+  main { padding: 0 12px 32px; }
+  th, td { padding: 6px; }
+  header a { margin-right: 12px; }
+}
+</style></head><body><header><a href="index.html">Home</a> <a href="nodes/index.html">Node library</a> <a href="guide.html">Guide</a></header><main><h1 id="web-build-and-githubio-deployment">Web build and github.io deployment</h1>
+<p>Patachon also builds for <code>wasm32-unknown-unknown</code> and runs in browsers with WebGL2. The
+live app is at <a href="https://cedricguillemet.github.io/patachon/app/">https://cedricguillemet.github.io/patachon/app/</a>, and the HTML
+documentation is at <a href="https://cedricguillemet.github.io/patachon/">https://cedricguillemet.github.io/patachon/</a>.</p>
+<h2 id="limitations">Limitations</h2>
+<p>The web app is the same editor, minus the features that need a native host:</p>
+<ul>
+<li>No MCP server, Python/Lua script tabs, <strong>Export code</strong>, or glTF loading.</li>
+<li><strong>File &gt; Open</strong> uses the browser file picker and <strong>File &gt; Save</strong> downloads <code>material.json</code>. Options are not persisted.</li>
+<li>Image and Hald image nodes cannot load files (16-bit uploads are unsupported).</li>
+<li>Progressive refinement stops at 2048 to avoid WebGL context loss (native goes to 4096).</li>
+</ul>
+<h2 id="building-locally">Building locally</h2>
+<p>Requirements:</p>
+<ul>
+<li>Rust stable with <code>rustup target add wasm32-unknown-unknown</code>.</li>
+<li><code>wasm-bindgen-cli</code> matching <code>Cargo.lock</code> (currently <code>cargo install wasm-bindgen-cli --version 0.2.130 --locked</code>).</li>
+<li>The Dear ImGui wasm "provider" module from <a href="https://github.com/Latias94/dear-imgui-rs">dear-imgui-rs</a> v0.23.0. Build it with Emscripten 7.0.1 (emsdk 7.0.3) from a checkout that includes all submodules:</li>
+</ul>
+<pre><code class="language-text">cargo run -q -p xtask -- build-cimgui-provider --out-dir &lt;provider-dir&gt;
+</code></pre>
+<p>Then, from the Patachon root:</p>
+<pre><code class="language-text">python scripts/build_web.py --provider &lt;provider-dir&gt;
+python -m http.server 8765 --directory target/web
+</code></pre>
+<p>Open <a href="http://localhost:8765/">http://localhost:8765/</a>. The output is <code>index.html</code>, <code>patachon.js</code>,
+<code>patachon_bg.wasm</code>, and the <code>imgui-sys-v1</code> provider files.</p>
+<p><code>third_party/glow</code> vendors glow 0.18.0 with one fix: WebGL returns <code>null</code> for some
+<code>getParameter</code> queries that glow assumes are strings. The root <code>Cargo.toml</code> patches it in
+for every target, so native builds use the same glow code.</p>
+<h2 id="ci-and-deployment">CI and deployment</h2>
+<p><code>.github/workflows/build-release.yml</code> runs these jobs on every pull request and push to <code>main</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build</code></td>
+<td>Native archives for Windows, Linux, and macOS</td>
+</tr>
+<tr>
+<td><code>web</code></td>
+<td><code>web-app</code> artifact and <code>patachon-web.zip</code></td>
+</tr>
+<tr>
+<td><code>site</code></td>
+<td><code>web-site</code> artifact: docs HTML at the root and the app in <code>app/</code></td>
+</tr>
+</tbody>
+</table>
+<p>On pushes to <code>main</code> only:</p>
+<ul>
+<li><code>release</code> adds every <code>patachon-*</code> archive, including <code>patachon-web.zip</code>, to the numbered release.</li>
+<li><code>deploy</code> replaces the <code>patachon/</code> folder of
+  <a href="https://github.com/CedricGuillemet/cedricguillemet.github.io">cedricguillemet.github.io</a>
+  on <code>master</code> with the <code>web-site</code> artifact. That repository's Jekyll Pages workflow then
+  publishes it. The <code>site</code> job fails if any file name starts with <code>_</code> or <code>.</code>, because
+  Jekyll would drop it.</li>
+</ul>
+<p>Each deploy commits the app (about 20 MB, mostly <code>patachon_bg.wasm</code>) to the github.io
+history when it changes, so that repository grows over time.</p>
+<h2 id="security-model">Security model</h2>
+<ul>
+<li><strong>Credential scope.</strong> The deploy uses an SSH deploy key (<code>patachon-ci-deploy</code>) that has
+  write access to the github.io repository only. Its private half exists only as the
+  <code>PAGES_DEPLOY_KEY</code> secret of the <code>github-io-deploy</code> environment in this repository.
+  No personal access token is involved. To rotate it, generate a new key, replace the
+  deploy key and the secret, then delete the old deploy key.</li>
+<li><strong>Environment.</strong> <code>github-io-deploy</code> allows deployments from <code>main</code> only, so workflows
+  on other branches or pull requests cannot read the secret.</li>
+<li><strong>Deploy job isolation.</strong> The job is gated on <code>push</code> to <code>refs/heads/main</code>. It has
+  <code>permissions: {}</code>, never checks out or runs Patachon code, and only copies the
+  <code>web-site</code> artifact. The key is written with <code>umask 077</code> to <code>$RUNNER_TEMP</code> and removed
+  in an <code>always()</code> step. SSH pins GitHub's published ed25519 host key
+  (<code>StrictHostKeyChecking=yes</code>). Deploys are serialized with a non-cancelling
+  concurrency group.</li>
+<li><strong>Pull requests.</strong> The workflow uses <code>pull_request</code>, never <code>pull_request_target</code>, so
+  fork runs get a read-only token and no secrets. The repository requires maintainer
+  approval before running workflows for <strong>all</strong> outside contributors (fork PR
+  contributor approval policy <code>all_external_contributors</code>).</li>
+<li><strong>Supply chain.</strong> Third-party actions are pinned to full commit SHAs. Emscripten and
+  dear-imgui-rs are fetched at pinned commits, and <code>wasm-bindgen-cli</code> is installed with
+  <code>--locked</code> at a pinned version.</li>
+<li>Every other checkout uses <code>persist-credentials: false</code>. Only <code>release</code> gets
+  <code>contents: write</code>, and it uses the built-in <code>GITHUB_TOKEN</code>.</li>
+</ul></main></body></html>

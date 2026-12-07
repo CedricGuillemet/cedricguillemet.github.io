@@ -1,0 +1,32 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "weave",
+        "type_version": 1,
+        "params": {
+          "columns": 9,
+          "diagonal": true,
+          "disorder": 0.74,
+          "relief": 0.88,
+          "rows": 7,
+          "seed": 27,
+          "width": 0.84
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "checker",
+        "type_version": 1,
+        "params": {
+          "color_a": [
+            0.008,
+            0.01,
+            0.004,
+            1
+          ],
+          "color_b": [
+            0.89,
+            0.92,
+            0.97,
+            1
+          ],
+          "columns": 5,
+          "rows": 5
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "albedo_check",
+        "type_version": 1,
+        "params": {
+          "dielectric_max": 0.7,
+          "dielectric_min": 0.15,
+          "metal_min": 0.6000000238418579,
+          "strength": 1.0,
+          "tolerance": 0.0
+        },
+        "inputs": {
+          "base_color": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

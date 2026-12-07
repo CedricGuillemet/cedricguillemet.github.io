@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenPBR Surface — Patachon</title><style>
+:root { color-scheme: dark light; }
+body { margin: 0; background: #10151b; color: #e4eaf0;
+       font: 16px/1.6 system-ui, sans-serif; }
+header { padding: 14px max(24px, calc((100% - 1100px)/2)); background: #1b2530;
+         position: sticky; top: 0; border-bottom: 1px solid #334353; }
+header a { margin-right: 24px; }
+main { max-width: 1100px; margin: 32px auto; padding: 0 24px 48px; overflow-wrap: anywhere; }
+a { color: #8ac5ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.25; scroll-margin-top: 80px; }
+img { max-width: 100%; height: auto; border-radius: 4px; }
+.node-thumbnail { width: 48px; height: 48px; vertical-align: middle; object-fit: contain; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { padding: 10px 12px; text-align: left; border: 1px solid #334353; }
+th { background: #1b2530; white-space: nowrap; }
+td:has(.node-thumbnail) { width: 48px; }
+tr:nth-child(even) { background: #151e27; }
+pre, code { background: #1b2530; font-size: 0.9em; border-radius: 4px; }
+code { padding: 2px 5px; }
+pre { padding: 16px; overflow-x: auto; }
+pre code { padding: 0; }
+blockquote { border-left: 3px solid #617991; margin-left: 0; padding-left: 20px; }
+@media (max-width: 650px) {
+  main { padding: 0 12px 32px; }
+  th, td { padding: 6px; }
+  header a { margin-right: 12px; }
+}
+</style></head><body><header><a href="../index.html">Home</a> <a href="index.html">Node library</a> <a href="../guide.html">Guide</a></header><main><h1 id="openpbr-surface">OpenPBR Surface</h1>
+<p><a href="index.html">All built-in nodes</a> · <a href="category-material.html">Material</a></p>
+<p>Describe an OpenPBR Surface and output an approximate lit RGBA swatch. The editor preview shades connected maps on a UV-mapped sphere.</p>
+<p><img alt="OpenPBR Surface node" src="images/pbr.png" /></p>
+<p><strong>Type:</strong> <code>pbr</code>. <strong>Inputs:</strong> <code>base_color</code>, <code>specular_roughness</code>, <code>base_metalness</code>, <code>geometry_opacity</code>, <code>emission_color</code>. <strong>Output:</strong> <code>out</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base_weight</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Strength of the underlying diffuse or metallic substrate.</td>
+</tr>
+<tr>
+<td><code>base_color</code></td>
+<td>rgb</td>
+<td><code>[0.800000011920929, 0.800000011920929, 0.800000011920929]</code></td>
+<td>Linear reflectance or metallic tint of the substrate.</td>
+</tr>
+<tr>
+<td><code>base_diffuse_roughness</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Angular roughness of the diffuse reflection.</td>
+</tr>
+<tr>
+<td><code>base_metalness</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Fraction of the base treated as a conductor.</td>
+</tr>
+<tr>
+<td><code>specular_weight</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Multiplier on the primary dielectric reflection.</td>
+</tr>
+<tr>
+<td><code>specular_color</code></td>
+<td>rgb</td>
+<td><code>[1.0, 1.0, 1.0]</code></td>
+<td>Tint of the primary dielectric reflection.</td>
+</tr>
+<tr>
+<td><code>specular_roughness</code></td>
+<td>number</td>
+<td><code>0.30000001192092896</code></td>
+<td>Perceptual roughness of the primary highlight.</td>
+</tr>
+<tr>
+<td><code>specular_ior</code></td>
+<td>number</td>
+<td><code>1.5</code></td>
+<td>Index of refraction at the base dielectric interface.</td>
+</tr>
+<tr>
+<td><code>specular_roughness_anisotropy</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Directional variation of the primary roughness.</td>
+</tr>
+<tr>
+<td><code>transmission_weight</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Fraction of the dielectric base that transmits light.</td>
+</tr>
+<tr>
+<td><code>transmission_color</code></td>
+<td>rgb</td>
+<td><code>[1.0, 1.0, 1.0]</code></td>
+<td>Tint of light transmitted through the material.</td>
+</tr>
+<tr>
+<td><code>transmission_depth</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Distance over which transmission color is attained.</td>
+</tr>
+<tr>
+<td><code>transmission_scatter</code></td>
+<td>rgb</td>
+<td><code>[0.0, 0.0, 0.0]</code></td>
+<td>Volume scattering coefficient by channel.</td>
+</tr>
+<tr>
+<td><code>transmission_scatter_anisotropy</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Directionality of scattering in transmission.</td>
+</tr>
+<tr>
+<td><code>transmission_dispersion_scale</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Strength of wavelength-dependent refraction.</td>
+</tr>
+<tr>
+<td><code>transmission_dispersion_abbe_number</code></td>
+<td>number</td>
+<td><code>20.0</code></td>
+<td>Abbe number controlling the material's optical dispersion.</td>
+</tr>
+<tr>
+<td><code>subsurface_weight</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Fraction of diffuse lighting due to subsurface scattering.</td>
+</tr>
+<tr>
+<td><code>subsurface_color</code></td>
+<td>rgb</td>
+<td><code>[0.800000011920929, 0.800000011920929, 0.800000011920929]</code></td>
+<td>Linear scattering reflectance.</td>
+</tr>
+<tr>
+<td><code>subsurface_radius</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Mean scattering distance.</td>
+</tr>
+<tr>
+<td><code>subsurface_radius_scale</code></td>
+<td>rgb</td>
+<td><code>[1.0, 0.5, 0.25]</code></td>
+<td>Per-channel multiplier on scattering distance.</td>
+</tr>
+<tr>
+<td><code>subsurface_scatter_anisotropy</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Directionality of subsurface scattering.</td>
+</tr>
+<tr>
+<td><code>coat_weight</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Coverage of the secondary clear coat.</td>
+</tr>
+<tr>
+<td><code>coat_color</code></td>
+<td>rgb</td>
+<td><code>[1.0, 1.0, 1.0]</code></td>
+<td>Tint of the coating medium.</td>
+</tr>
+<tr>
+<td><code>coat_roughness</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Perceptual roughness of the coat highlight.</td>
+</tr>
+<tr>
+<td><code>coat_roughness_anisotropy</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Directional variation of coat roughness.</td>
+</tr>
+<tr>
+<td><code>coat_ior</code></td>
+<td>number</td>
+<td><code>1.600000023841858</code></td>
+<td>Index of refraction of the coat dielectric.</td>
+</tr>
+<tr>
+<td><code>coat_darkening</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Strength of substrate darkening by the coating.</td>
+</tr>
+<tr>
+<td><code>fuzz_weight</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Strength of grazing-angle fiber reflection.</td>
+</tr>
+<tr>
+<td><code>fuzz_color</code></td>
+<td>rgb</td>
+<td><code>[1.0, 1.0, 1.0]</code></td>
+<td>Linear tint of grazing-angle fuzz.</td>
+</tr>
+<tr>
+<td><code>fuzz_roughness</code></td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>Spread of the grazing-angle fuzz response.</td>
+</tr>
+<tr>
+<td><code>thin_film_weight</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Coverage of the iridescent dielectric film.</td>
+</tr>
+<tr>
+<td><code>thin_film_thickness</code></td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>Optical film thickness in micrometers.</td>
+</tr>
+<tr>
+<td><code>thin_film_ior</code></td>
+<td>number</td>
+<td><code>1.399999976158142</code></td>
+<td>Index of refraction of the film.</td>
+</tr>
+<tr>
+<td><code>emission_luminance</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Scale of emitted light.</td>
+</tr>
+<tr>
+<td><code>emission_color</code></td>
+<td>rgb</td>
+<td><code>[1.0, 1.0, 1.0]</code></td>
+<td>Linear color of emitted light.</td>
+</tr>
+<tr>
+<td><code>geometry_opacity</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Surface coverage (straight alpha).</td>
+</tr>
+<tr>
+<td><code>geometry_thin_walled</code></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Treat transmission as a thin sheet rather than a solid volume.</td>
+</tr>
+<tr>
+<td><code>geometry_normal</code></td>
+<td>vector3</td>
+<td><code>[0.0, 0.0, 0.0]</code></td>
+<td>Base shading normal in view space. A zero vector uses the swatch surface normal.</td>
+</tr>
+<tr>
+<td><code>geometry_coat_normal</code></td>
+<td>vector3</td>
+<td><code>[0.0, 0.0, 0.0]</code></td>
+<td>Coat shading normal in view space. A zero vector uses the swatch surface normal.</td>
+</tr>
+<tr>
+<td><code>geometry_tangent</code></td>
+<td>vector3</td>
+<td><code>[0.0, 0.0, 0.0]</code></td>
+<td>Direction of base specular anisotropy in view space. A zero vector uses the swatch tangent.</td>
+</tr>
+<tr>
+<td><code>geometry_coat_tangent</code></td>
+<td>vector3</td>
+<td><code>[0.0, 0.0, 0.0]</code></td>
+<td>Direction of coat anisotropy in view space. A zero vector uses the swatch tangent.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="example">Example</h2>
+<p><a href="../examples/pbr.json">Open the editable example graph</a> in Patachon.</p>
+<p><img alt="Example graph for OpenPBR Surface" src="images/pbr-graph.png" /></p>
+<p><img alt="Rendered output from OpenPBR Surface" src="images/pbr-output.png" /></p>
+<p>The capture shows the shaded sphere preview; the graph output remains a flat RGBA swatch. Editor and API sphere presentation settings differ.</p></main></body></html>

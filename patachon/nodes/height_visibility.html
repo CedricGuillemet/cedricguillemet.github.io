@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Height Visibility — Patachon</title><style>
+:root { color-scheme: dark light; }
+body { margin: 0; background: #10151b; color: #e4eaf0;
+       font: 16px/1.6 system-ui, sans-serif; }
+header { padding: 14px max(24px, calc((100% - 1100px)/2)); background: #1b2530;
+         position: sticky; top: 0; border-bottom: 1px solid #334353; }
+header a { margin-right: 24px; }
+main { max-width: 1100px; margin: 32px auto; padding: 0 24px 48px; overflow-wrap: anywhere; }
+a { color: #8ac5ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.25; scroll-margin-top: 80px; }
+img { max-width: 100%; height: auto; border-radius: 4px; }
+.node-thumbnail { width: 48px; height: 48px; vertical-align: middle; object-fit: contain; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { padding: 10px 12px; text-align: left; border: 1px solid #334353; }
+th { background: #1b2530; white-space: nowrap; }
+td:has(.node-thumbnail) { width: 48px; }
+tr:nth-child(even) { background: #151e27; }
+pre, code { background: #1b2530; font-size: 0.9em; border-radius: 4px; }
+code { padding: 2px 5px; }
+pre { padding: 16px; overflow-x: auto; }
+pre code { padding: 0; }
+blockquote { border-left: 3px solid #617991; margin-left: 0; padding-left: 20px; }
+@media (max-width: 650px) {
+  main { padding: 0 12px 32px; }
+  th, td { padding: 6px; }
+  header a { margin-right: 12px; }
+}
+</style></head><body><header><a href="../index.html">Home</a> <a href="index.html">Node library</a> <a href="../guide.html">Guide</a></header><main><h1 id="height-visibility">Height Visibility</h1>
+<p><a href="index.html">All built-in nodes</a> · <a href="category-material.html">Material</a></p>
+<p>Estimate ambient visibility and a bent normal by integrating the unblocked directions above a height field. AO is white where fully visible. The bent normal points toward the average open direction about the UV plane; it is not a local slope normal.</p>
+<p><img alt="Height Visibility node" src="images/height_visibility.png" /></p>
+<p><strong>Type:</strong> <code>height_visibility</code>. <strong>Inputs:</strong> <code>in</code>. <strong>Outputs:</strong> <code>ao</code>, <code>bent_normal</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>distance</code></td>
+<td>number</td>
+<td><code>48.0</code></td>
+<td>Maximum horizontal trace distance. Zero returns unoccluded visibility.</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td>number</td>
+<td><code>24.0</code></td>
+<td>Number of samples per trace; increase for long traces or thin blockers.</td>
+</tr>
+<tr>
+<td><code>directions</code></td>
+<td>number</td>
+<td><code>16.0</code></td>
+<td>Number of uniformly spaced azimuths integrated around each pixel.</td>
+</tr>
+<tr>
+<td><code>spread</code></td>
+<td>number</td>
+<td><code>90.0</code></td>
+<td>Cone half-angle from straight up in degrees. Ninety covers the whole upper hemisphere.</td>
+</tr>
+<tr>
+<td><code>height_scale</code></td>
+<td>number</td>
+<td><code>0.20000000298023224</code></td>
+<td>Physical rise of a unit height across a UV tile.</td>
+</tr>
+<tr>
+<td><code>bias</code></td>
+<td>number</td>
+<td><code>0.0020000000949949026</code></td>
+<td>Minimum height rise considered, to limit self-shadowing.</td>
+</tr>
+<tr>
+<td><code>wrap</code></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Continue tracing across tile boundaries rather than stopping at the image edge.</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td>choice</td>
+<td><code>"OpenGL"</code></td>
+<td>DirectX flips the encoded green (Y) component. Does not affect AO. Choices: <code>OpenGL</code>, <code>DirectX</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="example">Example</h2>
+<p><a href="../examples/height_visibility.json">Open the editable example graph</a> in Patachon.</p>
+<p><img alt="Example graph for Height Visibility" src="images/height_visibility-graph.png" /></p>
+<p><img alt="Rendered output from Height Visibility" src="images/height_visibility-output.png" /></p>
+<p>The saved graph displays <code>ao</code>. Select <code>bent_normal</code> as the material output to see the mean open direction.</p>
+<p><img alt="Bent normal output" src="images/height_visibility-bent-normal.png" /></p></main></body></html>

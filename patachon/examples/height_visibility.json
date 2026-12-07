@@ -1,0 +1,55 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "brick",
+        "type_version": 1,
+        "params": {
+          "bevel": 0.2,
+          "columns": 5,
+          "mortar": 0.15,
+          "pattern": "Staggered",
+          "rows": 6
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "height_visibility",
+        "type_version": 1,
+        "params": {
+          "bias": 0.0020000000949949026,
+          "directions": 16.0,
+          "distance": 40,
+          "format": "OpenGL",
+          "height_scale": 0.1,
+          "spread": 90.0,
+          "steps": 32,
+          "wrap": false
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "ao"
+  }
+}

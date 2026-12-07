@@ -1,0 +1,51 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "glsl",
+        "type_version": 1,
+        "params": {
+          "source": "vec4 material(vec2 uv){vec2 p=uv-vec2(.60,.60);float ridge=1.0-smoothstep(.025,.072,length(vec2(p.x*2.3,p.y*.39)));vec2 d=uv-vec2(.35,.40);float dome=max(0.0,1.0-length(d)*11.0);return vec4(vec3(max(ridge,.67*dome)),1);}"
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "height_shadows",
+        "type_version": 1,
+        "params": {
+          "azimuth": 35,
+          "bias": 0.0020000000949949026,
+          "distance": 96,
+          "elevation": 18,
+          "height_scale": 0.17,
+          "softness": 10,
+          "steps": 64.0,
+          "wrap": false
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

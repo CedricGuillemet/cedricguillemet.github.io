@@ -1,0 +1,47 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "glsl",
+        "type_version": 1,
+        "params": {
+          "source": "vec4 material(vec2 uv){vec2 t=6.2831853*uv;vec2 d=vec2(1.6*cos(2*t.x)*cos(t.y),-.8*sin(2*t.x)*sin(t.y));return vec4(.5+.5*normalize(vec3(-d,1)),1);}"
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "normal_to_height",
+        "type_version": 1,
+        "params": {
+          "balance": 0.5,
+          "format": "OpenGL",
+          "normalize": "Normalize to 0-1",
+          "strength": 1.0
+        },
+        "inputs": {
+          "normal": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

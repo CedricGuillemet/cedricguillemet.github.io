@@ -1,0 +1,34 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "polygon_slices",
+        "type_version": 1,
+        "params": {
+          "angle": 0.0,
+          "curve": 0.0,
+          "explode": 0.45,
+          "gradient": 0.78,
+          "profile": "Raised",
+          "radius": 0.41999998688697815,
+          "sides": 7,
+          "slice_size": 0.86,
+          "tiles": 1.0
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

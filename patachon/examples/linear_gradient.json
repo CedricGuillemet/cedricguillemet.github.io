@@ -1,0 +1,28 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "linear_gradient",
+        "type_version": 1,
+        "params": {
+          "angle": 35,
+          "offset": -0.08,
+          "width": 0.9
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

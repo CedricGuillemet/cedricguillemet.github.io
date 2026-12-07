@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Patachon — Patachon</title><style>
+:root { color-scheme: dark light; }
+body { margin: 0; background: #10151b; color: #e4eaf0;
+       font: 16px/1.6 system-ui, sans-serif; }
+header { padding: 14px max(24px, calc((100% - 1100px)/2)); background: #1b2530;
+         position: sticky; top: 0; border-bottom: 1px solid #334353; }
+header a { margin-right: 24px; }
+main { max-width: 1100px; margin: 32px auto; padding: 0 24px 48px; overflow-wrap: anywhere; }
+a { color: #8ac5ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.25; scroll-margin-top: 80px; }
+img { max-width: 100%; height: auto; border-radius: 4px; }
+.node-thumbnail { width: 48px; height: 48px; vertical-align: middle; object-fit: contain; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { padding: 10px 12px; text-align: left; border: 1px solid #334353; }
+th { background: #1b2530; white-space: nowrap; }
+td:has(.node-thumbnail) { width: 48px; }
+tr:nth-child(even) { background: #151e27; }
+pre, code { background: #1b2530; font-size: 0.9em; border-radius: 4px; }
+code { padding: 2px 5px; }
+pre { padding: 16px; overflow-x: auto; }
+pre code { padding: 0; }
+blockquote { border-left: 3px solid #617991; margin-left: 0; padding-left: 20px; }
+@media (max-width: 650px) {
+  main { padding: 0 12px 32px; }
+  th, td { padding: 6px; }
+  header a { margin-right: 12px; }
+}
+</style></head><body><header><a href="index.html">Home</a> <a href="nodes/index.html">Node library</a> <a href="guide.html">Guide</a></header><main><h1 id="patachon">Patachon</h1>
+<p><img alt="Patachon showing the lava material graph and its 3D sphere preview" src="images/editor-lava.png" /></p>
+<p><a href="../../library/lava2.json">Open the lava graph</a> · <a href="images/lava-output.png">View the 2D render</a></p>
+<p><img alt="Material graph, node palette, and 3D preview" src="images/editor-material.png" />
+<img alt="Shape and Transform nodes in the editor" src="images/editor-shape.png" /></p>
+<p>A Rust/OpenGL procedural material editor for Windows, Linux, and macOS, plus a WebGL2 build you can <a href="https://cedricguillemet.github.io/patachon/app/">try in the browser</a>. Online docs: <a href="https://cedricguillemet.github.io/patachon/">cedricguillemet.github.io/patachon</a>.</p>
+<h2 id="features">Features</h2>
+<ul>
+<li><strong>156 built-in nodes:</strong> generators, masks, filters, compositing, normals, and material channels.</li>
+<li>Dockable graph editor with node previews, searchable thumbnail palette, minimap, and undo/redo.</li>
+<li>Editable groups, published reusable nodes, pinned parameters, and Markdown notes.</li>
+<li>Full-panel 2D/3D previews with height displacement, editable directional lighting, and soft grid shadows.</li>
+<li>Progressive texture generation: 1024 while editing, then 2048 and 4096 after successive idle seconds.</li>
+<li>Consumer-counted intermediate texture reuse, small node previews, and live texture/estimated VRAM counters.</li>
+<li>Versioned JSON materials, image inputs, live GLSL, and Python/Lua script tabs.</li>
+<li>C/Python/Lua APIs and a localhost MCP server for building graphs from chat.</li>
+<li><strong>Export code:</strong> bake library graphs into a tiny standalone C/OpenGL runtime for 64 KB demos; it strips unused node shaders and needs no JSON or editor (<a href="binary-runtime.html">docs/binary-runtime.md</a>).</li>
+</ul>
+<p>Every built-in has a <a href="nodes/index.html">reference page, editable example, and render captures</a>.</p>
+<p>For offline HTML browsing, run <code>python -m pip install -r scripts/requirements-docs.txt</code>,
+then <code>python scripts/build_docs_html.py</code>. Open <code>docs/html/index.html</code> or
+<code>docs/html/nodes/index.html</code> directly in a browser. Node indexes show a thumbnail
+beside every name. Generated HTML and its image copies stay in <code>docs/html</code>
+(ignored by Git); rebuild after editing Markdown.</p>
+<h2 id="build">Build</h2>
+<p>Install <strong>Rust 1.95+</strong> and a driver supporting <strong>OpenGL 3.3 core</strong>. Windows also needs Visual Studio C++ Build Tools and the Windows SDK; macOS needs Xcode command-line tools.</p>
+<p>On Ubuntu, install <code>pkg-config</code>, <code>libx11-dev</code>, <code>libxkbcommon-dev</code>, <code>libwayland-dev</code>, and <code>libgl1-mesa-dev</code>, and run the editor from a graphical desktop.</p>
+<p>From the repository root:</p>
+<pre><code class="language-text">cargo build --release --locked
+cargo run --release --locked
+</code></pre>
+<p>The Windows executable is <code>target\release\patachon.exe</code>. macOS requests OpenGL 4.1 core; <strong>macOS rendering is not verified</strong>.</p>
+<p>The browser build (WebGL2, no MCP, scripts, code export or image-file nodes) is described in <a href="web.html">docs/web.md</a>.</p>
+<h2 id="builds-and-releases">Builds and releases</h2>
+<p>CI builds and tests Windows x64, Linux x64, and both Apple Silicon and Intel macOS. Successful builds on <code>main</code> publish numbered releases: <code>0.1.0</code>, <code>0.2.0</code>, and so on. Each new revision increments the middle component; reruns reuse that revision's tag. Archives include the release number. macOS binaries are unsigned and not notarized, and Linux binaries target Ubuntu 22.04 or compatible systems. Publishing requires GitHub Actions to have write access to repository contents. CI also builds the wasm app; on <code>main</code> it adds <code>patachon-web.zip</code> to the release and deploys the docs plus the app to <a href="https://cedricguillemet.github.io/patachon/">cedricguillemet.github.io/patachon</a> (see <a href="web.html">docs/web.md</a>).</p>
+<h2 id="use">Use</h2>
+<p>Open an example from <code>docs/examples</code>, or choose <strong>File &gt; New</strong>. Press <strong>Tab</strong> or right-click to find a node; drag from the palette to add it. Connect output pins to input pins, edit Properties, and choose <strong>Set material output</strong> for the 3D preview.</p>
+<p>Press <strong>F</strong> to frame the graph. Middle-drag to pan, scroll to zoom, and use <strong>Ctrl+Z / Ctrl+Y</strong> for undo/redo (macOS: <strong>Cmd+Z / Cmd+Shift+Z</strong>). Save editable JSON with <strong>File &gt; Save</strong>. <strong>Window &gt; Options</strong> controls styling, panels, and preview settings.</p>
+<p>For Copilot Chat, start the editor and add an <strong>HTTP / Streamable HTTP</strong> MCP server in <strong>Customize &gt; Installed &gt; MCP servers</strong> with URL <strong><code>http://127.0.0.1:7878/mcp</code></strong>. Tools modify the live document; use only on a trusted machine.</p>
+<p>See the <a href="guide.html">editor and bindings guide</a>, <a href="app-options.html">options API</a>, and <a href="nodes/index.html">node reference</a>.</p>
+<p>Try the <a href="granite-example.html">original brown cliff granite example</a> for connected color, height, normal, roughness, and AO maps.</p>
+<p>Binary export and its embedded C/OpenGL runtime are <a href="binary-runtime.html">planned, not implemented</a>. The OpenPBR preview is approximate, not a complete surface closure. Bundled assets and their licenses are listed in the <a href="guide.html">guide</a>.</p></main></body></html>

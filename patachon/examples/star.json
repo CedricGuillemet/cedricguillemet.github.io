@@ -1,0 +1,29 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "star",
+        "type_version": 1,
+        "params": {
+          "angle": 90,
+          "inner_ratio": 0.52,
+          "points": 7,
+          "radius": 0.45
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

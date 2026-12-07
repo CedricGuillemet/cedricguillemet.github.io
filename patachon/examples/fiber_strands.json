@@ -1,0 +1,32 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "fiber_strands",
+        "type_version": 1,
+        "params": {
+          "count": 17,
+          "direction": "Vertical",
+          "disorder": 0.6,
+          "profile": "Wavy",
+          "repeats": 3,
+          "seed": 0.0,
+          "width": 0.5
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

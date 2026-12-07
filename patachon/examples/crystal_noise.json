@@ -1,0 +1,29 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "crystal_noise",
+        "type_version": 1,
+        "params": {
+          "jitter": 0.86,
+          "mode": "Creases",
+          "scale": 11,
+          "seed": 61
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

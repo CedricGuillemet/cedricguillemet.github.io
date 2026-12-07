@@ -1,0 +1,76 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "checker",
+        "type_version": 1,
+        "params": {
+          "color_a": [
+            0.03500000014901161,
+            0.03500000014901161,
+            0.03500000014901161,
+            1.0
+          ],
+          "color_b": [
+            0.9200000166893005,
+            0.9200000166893005,
+            0.9200000166893005,
+            1.0
+          ],
+          "columns": 8,
+          "rows": 8
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "glsl",
+        "type_version": 1,
+        "params": {
+          "source": "vec4 material(vec2 uv) { return vec4(0.5+0.45*sin(12.56637*uv.y),0.5+0.45*cos(12.56637*uv.x),0,1); }"
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          240.0
+        ]
+      },
+      "3": {
+        "id": 3,
+        "type": "vector_warp",
+        "type_version": 1,
+        "params": {
+          "amount": 0.22,
+          "boundary": "Repeat",
+          "format": "OpenGL"
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          },
+          "vector": {
+            "node": 2,
+            "port": "out"
+          }
+        },
+        "position": [
+          238.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 3,
+    "port": "out"
+  }
+}

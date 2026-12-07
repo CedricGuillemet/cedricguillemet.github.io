@@ -1,0 +1,108 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "checker",
+        "type_version": 1,
+        "params": {
+          "color_a": [
+            0.88,
+            0.48,
+            0.23,
+            1
+          ],
+          "color_b": [
+            0.12,
+            0.47,
+            0.64,
+            1
+          ],
+          "columns": 8.0,
+          "rows": 8.0
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "shape",
+        "type_version": 1,
+        "params": {
+          "height": 0.82,
+          "radius": 0.07999999821186066,
+          "shape": "Disk",
+          "sides": 6.0,
+          "softness": 0.004999999888241291,
+          "width": 0.82,
+          "x": 0.5,
+          "y": 0.5
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          235.0
+        ]
+      },
+      "3": {
+        "id": 3,
+        "type": "linear_gradient",
+        "type_version": 1,
+        "params": {
+          "angle": 61,
+          "offset": 0.0,
+          "width": 1.0
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          450.0
+        ]
+      },
+      "4": {
+        "id": 4,
+        "type": "spec_gloss",
+        "type_version": 1,
+        "params": {
+          "base_color": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ],
+          "dielectric_f0": 0.07,
+          "metalness": 0.0,
+          "roughness": 0.5
+        },
+        "inputs": {
+          "base_color": {
+            "node": 1,
+            "port": "out"
+          },
+          "metalness": {
+            "node": 2,
+            "port": "out"
+          },
+          "roughness": {
+            "node": 3,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 4,
+    "port": "diffuse"
+  }
+}

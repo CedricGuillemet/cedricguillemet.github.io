@@ -1,0 +1,50 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "ambient_occlusion",
+        "type_version": 1,
+        "params": {
+          "bias": 0.004999999888241291,
+          "height_scale": 0.11999999731779099,
+          "radius": 24.0,
+          "strength": 1.65
+        },
+        "inputs": {
+          "in": {
+            "node": 2,
+            "port": "out"
+          }
+        },
+        "position": [
+          510.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "noise",
+        "type_version": 1,
+        "params": {
+          "noise": "Worley Edge",
+          "octaves": 4.0,
+          "scale": 8.0,
+          "seed": 0.0
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

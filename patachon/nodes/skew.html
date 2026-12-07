@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skew — Patachon</title><style>
+:root { color-scheme: dark light; }
+body { margin: 0; background: #10151b; color: #e4eaf0;
+       font: 16px/1.6 system-ui, sans-serif; }
+header { padding: 14px max(24px, calc((100% - 1100px)/2)); background: #1b2530;
+         position: sticky; top: 0; border-bottom: 1px solid #334353; }
+header a { margin-right: 24px; }
+main { max-width: 1100px; margin: 32px auto; padding: 0 24px 48px; overflow-wrap: anywhere; }
+a { color: #8ac5ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.25; scroll-margin-top: 80px; }
+img { max-width: 100%; height: auto; border-radius: 4px; }
+.node-thumbnail { width: 48px; height: 48px; vertical-align: middle; object-fit: contain; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { padding: 10px 12px; text-align: left; border: 1px solid #334353; }
+th { background: #1b2530; white-space: nowrap; }
+td:has(.node-thumbnail) { width: 48px; }
+tr:nth-child(even) { background: #151e27; }
+pre, code { background: #1b2530; font-size: 0.9em; border-radius: 4px; }
+code { padding: 2px 5px; }
+pre { padding: 16px; overflow-x: auto; }
+pre code { padding: 0; }
+blockquote { border-left: 3px solid #617991; margin-left: 0; padding-left: 20px; }
+@media (max-width: 650px) {
+  main { padding: 0 12px 32px; }
+  th, td { padding: 6px; }
+  header a { margin-right: 12px; }
+}
+</style></head><body><header><a href="../index.html">Home</a> <a href="index.html">Node library</a> <a href="../guide.html">Guide</a></header><main><h1 id="skew">Skew</h1>
+<p><a href="index.html">All built-in nodes</a> · <a href="category-transforms.html">Transforms</a></p>
+<p>Shear the image about a horizontal or vertical alignment point.</p>
+<p><img alt="Skew node" src="images/skew.png" /></p>
+<p><strong>Type:</strong> <code>skew</code>. <strong>Inputs:</strong> <code>in</code>. <strong>Output:</strong> <code>out</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>axis</code></td>
+<td>choice</td>
+<td><code>"Horizontal"</code></td>
+<td>Horizontal moves each row; Vertical moves each column. Choices: <code>Horizontal</code>, <code>Vertical</code>.</td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td>number</td>
+<td><code>0.4000000059604645</code></td>
+<td>Total signed displacement between opposite sides, in UV units.</td>
+</tr>
+<tr>
+<td><code>align</code></td>
+<td>choice</td>
+<td><code>"Center"</code></td>
+<td>The reference point stays fixed while the opposite sides shear. Choices: <code>Center</code>, <code>Top left</code>, <code>Bottom right</code>.</td>
+</tr>
+<tr>
+<td><code>boundary</code></td>
+<td>choice</td>
+<td><code>"Transparent"</code></td>
+<td>How source coordinates outside the texture are sampled. Choices: <code>Transparent</code>, <code>Repeat</code>, <code>Clamp</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="example">Example</h2>
+<p><a href="../examples/skew.json">Open the editable example graph</a> in Patachon.</p>
+<p><img alt="Example graph for Skew" src="images/skew-graph.png" /></p>
+<p><img alt="Rendered output from Skew" src="images/skew-output.png" /></p></main></body></html>

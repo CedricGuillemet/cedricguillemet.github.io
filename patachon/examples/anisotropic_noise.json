@@ -1,0 +1,33 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "anisotropic_noise",
+        "type_version": 1,
+        "params": {
+          "columns": 26,
+          "curve": "Smooth",
+          "offset_x": 0.0,
+          "offset_y": 0.0,
+          "orientation": "Default",
+          "rows": 3,
+          "seed": 9,
+          "smoothness": 0.75
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

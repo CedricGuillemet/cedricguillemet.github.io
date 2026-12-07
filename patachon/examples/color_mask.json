@@ -1,0 +1,64 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "checker",
+        "type_version": 1,
+        "params": {
+          "color_a": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "color_b": [
+            0.05,
+            0.25,
+            0.75,
+            1
+          ],
+          "columns": 5,
+          "rows": 5
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "color_mask",
+        "type_version": 1,
+        "params": {
+          "color": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "distance": "OKLab",
+          "fade": 0.05000000074505806,
+          "threshold": 0.11999999731779099
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

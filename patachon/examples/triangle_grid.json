@@ -1,0 +1,28 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "triangle_grid",
+        "type_version": 1,
+        "params": {
+          "columns": 7,
+          "line_width": 0.06,
+          "rows": 5
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

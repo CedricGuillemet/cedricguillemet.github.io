@@ -1,0 +1,51 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "shape",
+        "type_version": 1,
+        "params": {
+          "height": 0.54,
+          "radius": 0.07999999821186066,
+          "shape": "Heart",
+          "sides": 6.0,
+          "softness": 0.004999999888241291,
+          "width": 0.46,
+          "x": 0.28,
+          "y": 0.5
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "mirror",
+        "type_version": 1,
+        "params": {
+          "source": "Left"
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

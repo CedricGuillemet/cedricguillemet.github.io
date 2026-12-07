@@ -1,0 +1,69 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "shape",
+        "type_version": 1,
+        "params": {
+          "height": 0.55,
+          "radius": 0.07999999821186066,
+          "shape": "Heart",
+          "sides": 6.0,
+          "softness": 0.004999999888241291,
+          "width": 0.63,
+          "x": 0.5,
+          "y": 0.5
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "shape_effect",
+        "type_version": 1,
+        "params": {
+          "effect_color": [
+            0.08,
+            0.03,
+            0.21
+          ],
+          "fill_color": [
+            1,
+            0.25,
+            0.08
+          ],
+          "inner": false,
+          "mode": "Drop Shadow",
+          "offset_x": 12,
+          "offset_y": -15,
+          "opacity": 0.85,
+          "radius": 24,
+          "source": "Luminance",
+          "spread": 0.11999999731779099,
+          "threshold": 0.5
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

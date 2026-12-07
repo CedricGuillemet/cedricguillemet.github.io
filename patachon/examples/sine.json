@@ -1,0 +1,27 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "sine",
+        "type_version": 1,
+        "params": {
+          "frequency": 4.0,
+          "orientation": 0.0
+        },
+        "inputs": {},
+        "position": [
+          510.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 1,
+    "port": "out"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "radial_gradient",
+        "type_version": 1,
+        "params": {
+          "angle": 0.0,
+          "falloff": 1.0,
+          "mode": "Radial",
+          "radius": 0.65,
+          "x": 0.5,
+          "y": 0.5
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "histogram_select",
+        "type_version": 1,
+        "params": {
+          "contrast": 0.84,
+          "position": 0.55,
+          "range": 0.35
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "out"
+  }
+}

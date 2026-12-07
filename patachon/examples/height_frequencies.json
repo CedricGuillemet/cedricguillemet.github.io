@@ -1,0 +1,44 @@
+{
+  "format": "patachon.material",
+  "version": 1,
+  "graph": {
+    "nodes": {
+      "1": {
+        "id": 1,
+        "type": "glsl",
+        "type_version": 1,
+        "params": {
+          "source": "vec4 material(vec2 uv){float slope=0.25+0.50*uv.x;float grain=0.18*sin(uv.x*226.0)*sin(uv.y*163.0);return vec4(vec3(slope+grain),1.0);}"
+        },
+        "inputs": {},
+        "position": [
+          0.0,
+          20.0
+        ]
+      },
+      "2": {
+        "id": 2,
+        "type": "height_frequencies",
+        "type_version": 1,
+        "params": {
+          "radius": 16
+        },
+        "inputs": {
+          "in": {
+            "node": 1,
+            "port": "out"
+          }
+        },
+        "position": [
+          236.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "definitions": [],
+  "output": {
+    "node": 2,
+    "port": "coarse"
+  }
+}
