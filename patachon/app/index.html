@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta http-equiv="Cache-Control" content="no-cache" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Patachon</title>
     <link rel="icon" href="data:," />
@@ -9,21 +10,29 @@
       html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #1e1e1e; }
       #patachon-canvas { display: block; width: 100vw; height: 100vh; outline: none; }
       #patachon-status, #patachon-error {
-        position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+        position: fixed; inset: 0; display: flex; flex-direction: column; gap: 12px;
+        align-items: center; justify-content: center;
         color: #ccc; font: 16px system-ui, sans-serif; pointer-events: none;
       }
+      #patachon-gauge { width: min(360px, 70vw); height: 8px; border-radius: 4px; background: #333; overflow: hidden; }
+      #patachon-gauge-fill { width: 0; height: 100%; background: #4fb3d9; transition: width 0.15s; }
+      #patachon-detail { color: #888; font-size: 13px; font-variant-numeric: tabular-nums; }
       #patachon-error { display: none; color: #f88; background: #1e1e1e; padding: 2em; text-align: center; }
     </style>
     <script type="importmap">
       { "imports": {
-        "imgui-sys-v1": "./imgui-sys-v1-wrapper.js",
-        "env": "./imgui-sys-v1-wrapper.js"
+        "imgui-sys-v1": "./imgui-sys-v1-wrapper.js?v=545198c51f9b",
+        "env": "./imgui-sys-v1-wrapper.js?v=545198c51f9b"
       } }
     </script>
   </head>
   <body>
     <canvas id="patachon-canvas" tabindex="0"></canvas>
-    <div id="patachon-status">Loading Patachon…</div>
+    <div id="patachon-status">
+      <div>Loading Patachon…</div>
+      <div id="patachon-gauge"><div id="patachon-gauge-fill"></div></div>
+      <div id="patachon-detail"></div>
+    </div>
     <div id="patachon-error"></div>
     <script>
       // Keep the drawing buffer at CSS size * devicePixelRatio, like the native window.
@@ -42,6 +51,52 @@
     </script>
     <script type="module">
       const status = document.getElementById('patachon-status');
+      const version = '545198c51f9b';
+      // Uncompressed size of both .wasm files, filled in by scripts/build_web.py.
+      const totalBytes = Number('21161621') || 0;
+      const gauge = document.getElementById('patachon-gauge-fill');
+      const detail = document.getElementById('patachon-detail');
+      let loadedBytes = 0;
+      const progress = () => {
+        const mb = (bytes) => (bytes / 1048576).toFixed(1);
+        if (totalBytes && loadedBytes < totalBytes) {
+          gauge.style.width = `${(100 * loadedBytes / totalBytes).toFixed(1)}%`;
+          detail.textContent = `Downloading ${mb(loadedBytes)} / ${mb(totalBytes)} MB`;
+        } else {
+          gauge.style.width = '100%';
+          detail.textContent = 'Compiling and starting…';
+        }
+      };
+      progress();
+      // Count downloaded .wasm bytes and version their URLs so new builds bypass stale caches.
+      const realFetch = window.fetch.bind(window);
+      window.fetch = async (input, init) => {
+        let url = input instanceof Request ? input.url : String(input);
+        if (!/\.wasm$/.test(new URL(url, location.href).pathname)) {
+          return realFetch(input, init);
+        }
+        url = new URL(url, location.href);
+        url.searchParams.set('v', version);
+        const response = await realFetch(url, init);
+        if (!response.ok || !response.body) return response;
+        const reader = response.body.getReader();
+        const body = new ReadableStream({
+          async pull(controller) {
+            const { done, value } = await reader.read();
+            if (done) {
+              controller.close();
+              return;
+            }
+            loadedBytes += value.byteLength;
+            progress();
+            controller.enqueue(value);
+          },
+        });
+        const headers = new Headers(response.headers);
+        headers.delete('content-length');
+        headers.delete('content-encoding');
+        return new Response(body, { status: response.status, statusText: response.statusText, headers });
+      };
       const fail = (message) => {
         const error = document.getElementById('patachon-error');
         error.textContent = `Patachon could not start: ${message}`;
@@ -52,9 +107,10 @@
         fail('this browser does not support WebGL2.');
       } else {
         try {
-          const { default: init } = await import('./patachon.js');
+          const { default: init } = await import(`./patachon.js?v=${version}`);
           const { memory } = await import('imgui-sys-v1');
-          await init({ memory });
+          await init({ module_or_path: 'patachon_bg.wasm', memory });
+          window.fetch = realFetch;
           status.remove();
         } catch (e) {
           const message = String(e && (e.message || e));

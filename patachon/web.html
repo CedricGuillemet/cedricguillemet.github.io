@@ -54,6 +54,10 @@ python -m http.server 8765 --directory target/web
 </code></pre>
 <p>Open <a href="http://localhost:8765/">http://localhost:8765/</a>. The output is <code>index.html</code>, <code>patachon.js</code>,
 <code>patachon_bg.wasm</code>, and the <code>imgui-sys-v1</code> provider files.</p>
+<p>The build script stamps <code>index.html</code> with a content hash and the total <code>.wasm</code> size. Every
+script and <code>.wasm</code> URL carries <code>?v=&lt;hash&gt;</code>, so a new deploy bypasses cached copies once
+<code>index.html</code> itself refreshes (GitHub Pages caches it for up to 10 minutes). The page shows a
+download gauge while both <code>.wasm</code> files load, then "Compiling and starting…".</p>
 <p><code>third_party/glow</code> vendors glow 0.18.0 with one fix: WebGL returns <code>null</code> for some
 <code>getParameter</code> queries that glow assumes are strings. The root <code>Cargo.toml</code> patches it in
 for every target, so native builds use the same glow code.</p>
