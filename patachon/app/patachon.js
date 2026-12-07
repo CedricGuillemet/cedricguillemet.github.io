@@ -204,6 +204,7 @@ import * as import203 from "imgui-sys-v1"
 import * as import204 from "imgui-sys-v1"
 import * as import205 from "imgui-sys-v1"
 import * as import206 from "imgui-sys-v1"
+import * as import207 from "imgui-sys-v1"
 
 function __wbg_get_imports(memory) {
     const import0 = {
@@ -1810,6 +1811,7 @@ function __wbg_get_imports(memory) {
         "imgui-sys-v1": import204,
         "imgui-sys-v1": import205,
         "imgui-sys-v1": import206,
+        "imgui-sys-v1": import207,
     };
 }
 
