@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f4ef" />
     <title>Tiny Summary - Local model playground</title>
-    <script type="module" crossorigin src="./assets/index-D47x0CLM.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C3_mVICa.css">
+    <script type="module" crossorigin src="./assets/index-CJOA-rpy.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-4ksgR--F.css">
   </head>
   <body>
     <main>
@@ -19,7 +19,12 @@
         <div class="input-panel panel">
           <div class="panel-heading">
             <label for="source">Your text</label>
-            <button type="button" class="text-button" id="example">Try an example <span aria-hidden="true">&#8599;</span></button>
+            <select id="example" class="example-select" aria-label="Load an example text">
+              <option value="" selected>Try an example...</option>
+              <option value="joke">Joke</option>
+              <option value="email">Email</option>
+              <option value="article">Article</option>
+            </select>
           </div>
           <textarea id="source" placeholder="Paste an article, a few paragraphs, or a thought that got a little too long..." spellcheck="false"></textarea>
           <div class="input-footer"><span id="word-count">0 words</span><span>English works best</span></div>
