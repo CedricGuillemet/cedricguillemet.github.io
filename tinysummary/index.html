@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f4ef" />
+    <title>Tiny Summary - Local model playground</title>
+    <script type="module" crossorigin src="./assets/index-Dn6blEcW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-jLnBUgHF.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="wordmark" href="/" aria-label="Tiny Summary home"><span class="logo">t.</span> tiny summary</a>
+        <span class="privacy"><span class="dot"></span> Inference stays on your device</span>
+      </header>
+
+      <section class="workspace" aria-label="Summarization playground">
+        <div class="input-panel panel">
+          <div class="panel-heading">
+            <label for="source">Your text</label>
+            <button type="button" class="text-button" id="example">Try an example <span aria-hidden="true">&#8599;</span></button>
+          </div>
+          <textarea id="source" placeholder="Paste an article, a few paragraphs, or a thought that got a little too long..." spellcheck="false"></textarea>
+          <div class="input-footer"><span id="word-count">0 words</span><span>English works best</span></div>
+        </div>
+        <div class="output-panel panel">
+          <div class="panel-heading"><h2>Model output</h2><span class="tag" id="runtime">Not loaded</span></div>
+          <div id="empty-output">
+            <span class="output-icon" aria-hidden="true">&#8801;</span>
+            <h3>A little less to read.</h3>
+            <p>Your experimental summary will appear here.</p>
+          </div>
+          <p id="output" class="summary" hidden aria-live="polite"></p>
+          <div class="output-footer" id="metrics">No API key. No inference server.</div>
+        </div>
+        <div class="controls">
+          <div class="settings">
+            <label for="backend">Compute
+              <select id="backend">
+                <option value="auto">Auto - prefer WebGPU</option>
+                <option value="webgpu">WebGPU only</option>
+                <option value="wasm">CPU / WebAssembly</option>
+              </select>
+            </label>
+            <label for="length">Output limit
+              <select id="length">
+                <option value="32">32 tokens</option>
+                <option value="64" selected>64 tokens</option>
+                <option value="128">128 tokens</option>
+              </select>
+            </label>
+          </div>
+          <div class="actions">
+            <button id="stop" type="button" class="secondary" hidden>Stop</button>
+            <button id="summarize" type="button" class="primary" disabled>Summarize <span aria-hidden="true">&#8594;</span></button>
+          </div>
+        </div>
+      </section>
+
+      <div class="status-area">
+        <div id="status" role="status">Ready when you are. Model files download on first use.</div>
+        <div class="gauge" id="download-gauge" hidden>
+          <div class="gauge-label"><span>Downloading model</span><span id="download-text">0%</span></div>
+          <progress id="download-progress" max="100" value="0" aria-label="Model download progress"></progress>
+          <div class="gauge-detail" id="download-file"></div>
+        </div>
+        <div class="gauge" id="summary-gauge" hidden>
+          <div class="gauge-label"><span id="summary-label">Summarizing</span><span id="summary-text">0 / 0 tokens</span></div>
+          <progress id="summary-progress" max="100" value="0" aria-label="Summary generation progress"></progress>
+          <div class="gauge-detail" id="summary-time">0.0s elapsed</div>
+        </div>
+        <p id="notice" hidden></p>
+        <p id="error" role="alert" hidden></p>
+      </div>
+
+      <section class="log-panel" aria-label="Timing log">
+        <div class="panel-heading"><h2>Time log</h2><button type="button" class="text-button" id="clear-log">Clear</button></div>
+        <ol id="time-log"><li class="log-empty">No runs yet.</li></ol>
+      </section>
+
+      <aside class="caveat"><span aria-hidden="true">&#9432;</span><p><strong>A playground, not a promise.</strong> Tiny-LLM is a pretrained text-completion model, not an instruction- or summary-tuned assistant. It may continue the text, repeat itself, or invent facts. This experiment shows the actual model output, not a substitute summary. Context is limited to 1,024 tokens including the prompt and output.</p></aside>
+      <footer>
+        <span><a href="https://huggingface.co/arnir0/Tiny-LLM" target="_blank" rel="noreferrer">arnir0/Tiny-LLM</a> <span class="separator">/</span> <a href="https://huggingface.co/onnx-community/Tiny-LLM-ONNX" target="_blank" rel="noreferrer">ONNX conversion</a></span>
+        <span>Transformers.js + ONNX Runtime</span>
+      </footer>
+    </main>
+  </body>
+</html>
