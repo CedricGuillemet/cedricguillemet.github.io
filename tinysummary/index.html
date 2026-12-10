@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f4ef" />
     <title>Tiny Summary - Local model playground</title>
-    <script type="module" crossorigin src="./assets/index-Dn6blEcW.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-jLnBUgHF.css">
+    <script type="module" crossorigin src="./assets/index-D47x0CLM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C3_mVICa.css">
   </head>
   <body>
     <main>
@@ -36,9 +36,16 @@
         </div>
         <div class="controls">
           <div class="settings">
+            <label for="model">Model
+              <select id="model">
+                <option value="Xenova/t5-small" selected>Xenova/t5-small (77 MB)</option>
+                <option value="HuggingFaceTB/SmolLM2-135M-Instruct">HuggingFaceTB/SmolLM2-135M-Instruct (115 MB)</option>
+                <option value="arnir0/Tiny-LLM">arnir0/Tiny-LLM (52 MB)</option>
+              </select>
+            </label>
             <label for="backend">Compute
               <select id="backend">
-                <option value="auto">Auto - prefer WebGPU</option>
+                <option value="auto">Auto - best for model</option>
                 <option value="webgpu">WebGPU only</option>
                 <option value="wasm">CPU / WebAssembly</option>
               </select>
@@ -79,9 +86,9 @@
         <ol id="time-log"><li class="log-empty">No runs yet.</li></ol>
       </section>
 
-      <aside class="caveat"><span aria-hidden="true">&#9432;</span><p><strong>A playground, not a promise.</strong> Tiny-LLM is a pretrained text-completion model, not an instruction- or summary-tuned assistant. It may continue the text, repeat itself, or invent facts. This experiment shows the actual model output, not a substitute summary. Context is limited to 1,024 tokens including the prompt and output.</p></aside>
+      <aside class="caveat"><span aria-hidden="true">&#9432;</span>      <p><strong>A playground, not a promise.</strong> These are tiny models: T5 small is trained for summarization, SmolLM2 is a small instruction-tuned chat model, and Tiny-LLM is a pretrained text-completion model. All of them can miss points, repeat themselves, or invent facts. Each model downloads once on first use, then loads from the browser cache. Input limits: T5 512 tokens, SmolLM2 2,048, Tiny-LLM 1,024 (including output).</p></aside>
       <footer>
-        <span><a href="https://huggingface.co/arnir0/Tiny-LLM" target="_blank" rel="noreferrer">arnir0/Tiny-LLM</a> <span class="separator">/</span> <a href="https://huggingface.co/onnx-community/Tiny-LLM-ONNX" target="_blank" rel="noreferrer">ONNX conversion</a></span>
+              <span><a href="https://huggingface.co/Xenova/t5-small" target="_blank" rel="noreferrer">Xenova/t5-small</a> <span class="separator">/</span> <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct" target="_blank" rel="noreferrer">SmolLM2-135M-Instruct</a> <span class="separator">/</span> <a href="https://huggingface.co/arnir0/Tiny-LLM" target="_blank" rel="noreferrer">arnir0/Tiny-LLM</a></span>
         <span>Transformers.js + ONNX Runtime</span>
       </footer>
     </main>
