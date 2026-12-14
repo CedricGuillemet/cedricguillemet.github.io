@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08234c">
+  <title>Disc Rush — Caldera Beach</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <canvas id="court" aria-label="Disc Rush, Pip versus Koa"></canvas>
+  <audio id="music" loop preload="none" src="music/mike-leite-tropical-sensation-instrumental.mp3"></audio>
+  <main id="ui" hidden>
+    <section id="menu" aria-label="Main menu">
+      <div class="stack">
+        <svg class="wordmark" viewBox="0 0 530 343" role="img" aria-label="Disc Rush">
+          <defs>
+            <linearGradient id="gold" x2="0" y2="1">
+              <stop stop-color="#fff961"/><stop offset=".65" stop-color="#ffdf13"/><stop offset="1" stop-color="#ff9a00"/>
+            </linearGradient>
+            <linearGradient id="ice" x2="0" y2="1">
+              <stop stop-color="white"/><stop offset=".63" stop-color="#fff"/><stop offset="1" stop-color="#abeaff"/>
+            </linearGradient>
+            <path id="disc" fill-rule="evenodd" d="M0 0H68L94 23V84L70 108H0ZM36 27V81H51L58 74V34L51 27ZM105 0H142V108H105ZM174 0H246V28H192L188 32V39L233 46L247 60V89L227 108H152V80H208L212 76V69L167 62L153 48V20ZM278 0H333L352 18V41H316V32L311 27H298L292 33V75L298 81H311L316 76V67H352V90L333 108H278L256 86V22Z"/>
+            <path id="rush" fill-rule="evenodd" d="M0 0H78L97 19V55L80 71L101 108H60L43 75H36V108H0ZM36 26V50H54L61 44V32L54 26ZM107 0H144V75L150 81H162L168 75V0H205V86L183 108H129L107 86ZM235 0H307V28H253L249 32V39L294 46L308 60V89L288 108H213V80H269L273 76V69L228 62L214 48V20ZM318 0H355V39H380V0H417V108H380V68H355V108H318Z"/>
+            <g id="type"><use href="#disc" x="26"/><use href="#rush" y="118"/></g>
+            <path id="spark" d="M0 -21Q2 -2 16 0Q2 3 0 21Q-2 3 -16 0Q-2 -2 0 -21"/>
+          </defs>
+          <g transform="translate(78,87) rotate(-6) skewX(-14)" stroke-linejoin="round">
+            <path fill="#ff5037" stroke="#082149" stroke-width="9" d="M-32 21H213L193 48H-12L-60 41H-7ZM-70 147H137V201H-13L-42 186H12Z"/>
+            <path fill="white" d="M-46 61H74V73L-46 68ZM-58 161H22V174Z"/>
+            <use href="#type" y="15" stroke="#082149" stroke-width="23" fill="#082149"/>
+            <use href="#type" y="9" stroke="#082149" stroke-width="20" fill="#082149"/>
+            <use href="#type" stroke="#082149" stroke-width="18" fill="#082149"/>
+            <use href="#disc" x="26" y="6" fill="#24b5de"/>
+            <use href="#rush" y="124" fill="#fd572c"/>
+            <use href="#disc" x="26" fill="url(#ice)"/>
+            <use href="#rush" y="118" fill="url(#gold)"/>
+          </g>
+          <g transform="translate(429,61) rotate(18)">
+            <path d="M-168 6Q-45 -27 49 -14L10 12Z" fill="#fff"/>
+            <ellipse rx="89" ry="27" cy="6" fill="#ff532b" stroke="#082149" stroke-width="8"/>
+            <ellipse rx="86" ry="23" cy="-3" fill="#ffdd1d" stroke="#082149" stroke-width="6"/>
+            <ellipse rx="63" ry="14" cy="-5" fill="#fff" stroke="#ff9623" stroke-width="4"/>
+            <ellipse rx="45" ry="9" cy="-3" fill="#0c3060"/>
+            <ellipse rx="32" ry="5" cy="-1" fill="#23e3ef"/>
+          </g>
+          <g fill="white"><use href="#spark" x="76" y="56"/><use href="#spark" x="486" y="134"/><use href="#spark" transform="translate(451,299) scale(.64)"/></g>
+        </svg>
+        <div class="choices">
+          <button id="play" class="action primary"><span><svg viewBox="0 0 24 24"><path d="M5 3L21 12L5 21Z"/></svg>Play match<b>»</b></span></button>
+          <button id="rules" class="action"><span><svg viewBox="0 0 28 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M9 5H19Q23 5 24 10L26 17Q26 22 22 20L18 16H10L6 20Q2 22 2 17L4 10Q5 5 9 5ZM7 11H13M10 8V14M17 12H19M20 9H22"/></svg>How to play<b>›</b></span></button>
+        </div>
+      </div>
+      <div class="location"><svg viewBox="0 0 24 24"><path d="M12 1A8 8 0 0 0 4 9Q4 15 12 23Q20 15 20 9A8 8 0 0 0 12 1ZM12 6A3 3 0 1 1 12 12A3 3 0 1 1 12 6" fill-rule="evenodd"/></svg>Caldera Beach</div>
+    </section>
+    <section id="hud" hidden>
+      <div class="scoreboard">
+        <div class="player"><div>Pip <small>YOU</small><div id="sets0"></div></div><strong id="left">0</strong></div>
+        <div class="clock"><small id="set">SET 1</small><strong id="clock">30</strong></div>
+        <div class="player cpu"><strong id="right">0</strong><div>Koa <small>CPU</small><div id="sets1"></div></div></div>
+      </div>
+      <div id="banner" hidden></div>
+      <div id="tips"></div>
+    </section>
+    <div class="tools">
+      <span id="music-error" role="status" hidden>Music unavailable</span>
+      <button id="pause" hidden title="Pause (Esc)" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg></button>
+      <button id="audio" title="Sound (M)" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="waves" d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/><path class="muted" d="M16 9L22 15M22 9L16 15"/></g></svg></button>
+    </div>
+    <section id="overlay" hidden>
+      <div class="card">
+        <h1 id="heading"></h1>
+        <div id="guide" hidden>
+          <p>Defend the left cage. Catch automatically, then run with the disc. After 2.2 seconds you throw automatically.</p>
+          <dl>
+            <dt>WASD / Arrows</dt><dd>Move with or without the disc. The dots show your throw.</dd>
+            <dt>J &nbsp; / &nbsp; Z</dt><dd>Throw where you’re running, or straight ahead from rest. Sideways throws bank forward. Backward throws risk an own goal!</dd>
+            <dt>K &nbsp; / &nbsp; X</dt><dd>Lob to the yellow ring. Left for short, right for deep. Catch it as it falls.</dd>
+            <dt>Shift / Space</dt><dd>Without the disc, dash in your movement direction or forward from rest. The mint bar shows recharge.</dd>
+          </dl>
+          <p><b>Red 5</b> · <b>Gold 3</b> · <b>Dropped lob 2</b><br>First to 12 or ahead at 30 seconds wins a set. Ties go to sudden death. Win two sets.</p>
+        </div>
+        <p id="result" hidden></p>
+        <button class="action primary" id="continue"></button>
+        <button class="action" id="home">Main menu</button>
+        <p class="credit">
+          Music: <a href="https://www.free-stock-music.com/mike-leite-tropical-sensation-instrumental.html" target="_blank" rel="noopener noreferrer">Tropical Sensation (Instrumental)</a>
+          by <a href="https://soundcloud.com/mikeleite" target="_blank" rel="noopener noreferrer">Mike Leite</a><br>
+          <a href="https://www.free-stock-music.com" target="_blank" rel="noopener noreferrer">Free Stock Music</a> ·
+          <a href="https://creativecommons.org/licenses/by/3.0/deed.en_US" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <div id="loading" role="status">Loading Caldera Beach…</div>
+  <script src="game.js"></script>
+</body>
+</html>
