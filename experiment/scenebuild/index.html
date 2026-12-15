@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Relay · Freight interchange</title>
+<title>Siphon · Coolant recovery</title>
 <style>
 body{margin:0;background:#08121e;color:white;font:13px monospace}
 canvas{display:block;width:100vw;height:100vh;outline:none}
@@ -12,10 +12,10 @@ body.locked aside{display:none}
 body.locked:after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:white;pointer-events:none}
 </style>
 <canvas tabindex="0"></canvas>
-<aside><strong>RELAY / 01</strong><span>Loading freight interchange…</span></aside>
+<aside><strong>SIPHON / 02</strong><span>Loading coolant recovery…</span></aside>
 <script src="https://cdn.babylonjs.com/babylon.js"></script>
 <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
-<script src="scene.js"></script>
+<script src="scene.js?v=siphon"></script>
 <script>
 const canvas=document.querySelector("canvas"), statusLine=document.querySelector("span");
 const engine=new BABYLON.Engine(canvas,true), relayRoot=new URL(".",location.href).href;

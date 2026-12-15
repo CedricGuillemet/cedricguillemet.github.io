@@ -4,8 +4,8 @@ var createScene = async function () {
     const scene = new B.Scene(engine);
     scene.useRightHandedSystem = true;
     scene.collisionsEnabled = true;
-    const response = await fetch(root + "Relay.json");
-    if (!response.ok) throw Error("Relay.json: " + response.status);
+    const response = await fetch(root + "Siphon.json");
+    if (!response.ok) throw Error("Siphon.json: " + response.status);
     const { spawn, target, boxes, lights } = await response.json();
     const camera = new B.FreeCamera("Pilot", B.Vector3.FromArray(spawn), scene);
     camera.minZ = 0.04;
@@ -26,9 +26,10 @@ var createScene = async function () {
         light.intensity = intensity;
         return light;
     });
-    const cluster = new B.ClusteredLightContainer("Relay", points, scene);
+    const cluster = new B.ClusteredLightContainer("Siphon", points, scene);
     if (!cluster.isSupported) throw Error("Clustered lighting requires a compatible GPU and WebGL 2.");
-    await B.ImportMeshAsync(root + "Relay.glb", scene);
+    await B.ImportMeshAsync(root + "Siphon.glb", scene);
+    scene.clearColor = new B.Color4(.012,.021,.03,1);
     for (const [x,y,z,width,height,depth,angle] of boxes) {
         const box = B.MeshBuilder.CreateBox("Hull", {width,height,depth}, scene);
         box.position.set(x,y,z);
@@ -74,6 +75,15 @@ var createScene = async function () {
             const oldY = body.position.y;
             body.computeWorldMatrix(true);
             body.moveWithCollisions(move);
+            if (body.position.y < .98) {
+                body.position.copyFromFloats(...spawn);
+                camera.position.copyFrom(body.position);
+                camera.setTarget(B.Vector3.FromArray(target));
+                vy = 0;
+                grounded = false;
+                clear();
+                break;
+            }
             grounded = body.position.y > oldY + move.y + .0001;
             if (grounded) vy = 0;
         }
