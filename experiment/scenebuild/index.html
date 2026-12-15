@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay · Freight interchange</title>
+<style>
+body{margin:0;background:#08121e;color:white;font:13px monospace}
+canvas{display:block;width:100vw;height:100vh;outline:none}
+aside{position:absolute;bottom:6vh;left:5vw;background:#07111ee6;border-left:3px solid #56deff;padding:18px 22px;pointer-events:none}
+strong{display:block;letter-spacing:.27em;color:#76eaff;margin-bottom:9px}
+body.locked aside{display:none}
+body.locked:after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:white;pointer-events:none}
+</style>
+<canvas tabindex="0"></canvas>
+<aside><strong>RELAY / 01</strong><span>Loading freight interchange…</span></aside>
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
+<script src="scene.js"></script>
+<script>
+const canvas=document.querySelector("canvas"), statusLine=document.querySelector("span");
+const engine=new BABYLON.Engine(canvas,true), relayRoot=new URL(".",location.href).href;
+window.addEventListener("resize",()=>engine.resize());
+document.addEventListener("pointerlockchange",()=>document.body.classList.toggle("locked",document.pointerLockElement===canvas));
+createScene().then(scene=>{
+    engine.runRenderLoop(()=>scene.render());
+    statusLine.textContent="Click to enter  ·  WASD move  ·  Mouse look  ·  Esc release";
+}).catch(error=>{statusLine.textContent=error.message;console.error(error)});
+</script>
+</html>
