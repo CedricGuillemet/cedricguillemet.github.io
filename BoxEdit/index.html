@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf0f4">
+  <title>BoxEdit</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mouse" viewBox="0 0 20 24"><rect x="3" y="1.5" width="14" height="21" rx="7"/><path d="M3 10h14M10 2v8"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <main>
+    <canvas id="scene" aria-label="WebGL2 model"></canvas>
+    <canvas id="handles" aria-label="3D editing viewport. Drag a face, edge or vertex. Right drag to look."></canvas>
+    <aside class="panel">
+        <button id="templates" aria-label="Templates" title="Templates" aria-expanded="false" aria-controls="library">
+          <svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
+        </button>
+      <section id="library" aria-label="Templates" hidden>
+        <form id="save-template">
+          <input id="template-name" type="text" aria-label="Template name" placeholder="Template name" maxlength="60" required autocomplete="off">
+          <button type="submit">Save</button>
+        </form>
+        <p id="template-error" role="alert" hidden></p>
+        <div id="template-list"></div>
+        <p id="library-hint"></p>
+      </section>
+    </aside>
+    <header>
+      <div class="panel actions">
+        <button id="download" title="Download construction as JSON" aria-label="Download construction as JSON"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>JSON</span></button>
+        <i></i>
+        <button id="undo" title="Undo (Ctrl / Cmd Z)" disabled><svg viewBox="0 0 24 24"><path d="m9 5-6 6 6 6M3 11h11q7 0 7 8"/></svg></button>
+        <button id="redo" title="Redo (Ctrl / Cmd Shift Z)" disabled><svg viewBox="0 0 24 24"><path d="m15 5 6 6-6 6m6-6H10q-7 0-7 8"/></svg></button>
+        <i></i>
+        <button id="help" title="Help (?)" aria-haspopup="dialog" aria-keyshortcuts="?"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a2.85 2.85 0 1 1 4.5 2.3q-1.7 1-1.7 2.3M12 17h.01" stroke-width="2"/></svg>Help</button>
+      </div>
+    </header>
+    <div id="mode-controls">
+      <div class="panel mode-buttons" role="group" aria-label="Editing mode">
+        <button id="edit-mode" aria-pressed="true">Edit</button>
+        <button id="light-mode" aria-pressed="false">Light Paint</button>
+        <i></i>
+        <button id="lit" aria-pressed="false" title="Toggle Lit rendering">Lit</button>
+      </div>
+      <div id="light-controls" class="panel" hidden>
+        <label for="light-color">Emissive color</label>
+        <input id="light-color" type="color" value="#ffb02e" aria-label="Emissive color">
+        <i></i>
+        <button id="erase-light" aria-pressed="false" title="Remove emission from clicked tiles">Erase</button>
+      </div>
+      <div id="render-controls" class="panel" hidden>
+        <label id="density-label" for="density">Texels/m
+          <input id="density" type="number" min="1" max="128" step="1" value="16">
+        </label>
+      </div>
+      <div id="bake-status" role="status" hidden></div>
+    </div>
+    <canvas id="compass" title="Drag to rotate the view; click an axis to align" aria-label="View axes. Drag to rotate; click an axis to align."></canvas>
+    <div id="tip" hidden></div>
+    <div id="placement" class="panel" hidden>
+      <div><strong>Template placement</strong><small>Drag X / Y / Z to move · ring to rotate 15°</small></div>
+      <span id="placement-angle">0°</span>
+      <button id="cancel-placement">Cancel</button>
+      <button id="apply-placement">Apply</button>
+    </div>
+    <div id="placement-error" role="alert" hidden></div>
+    <footer>
+      <div class="panel settings">
+        <label title="Edit and placement increment">
+          <svg viewBox="0 0 24 24"><path d="M9 3 6 21M18 3l-3 18M3 9h18M2 15h18"/></svg>
+          <select id="snap" aria-label="Snap increment"><option value="1">0.1 m</option><option value="5">0.5 m</option><option value="10">1 m</option></select>
+          <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+        <i></i>
+        <label title="Bevel angle from the hovered face">
+          <svg viewBox="0 0 24 24"><path d="M19 4 4 19h17M14 19a10 10 0 0 0-3-7"/></svg>
+          <select id="angle" aria-label="Bevel angle">
+            <option value="0">0°</option><option value="15">15°</option><option value="30">30°</option>
+            <option value="45" selected>45°</option><option value="60">60°</option><option value="75">75°</option>
+          </select>
+          <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+      </div>
+      <div class="hints">
+        <span><svg viewBox="0 0 20 24"><use href="#mouse"/><path fill="currentColor" d="M10 2Q3 2 3 10h7Z"/></svg><span id="edit-hint">Drag to edit</span></span>
+        <span><svg viewBox="0 0 20 24"><use href="#mouse"/><path fill="currentColor" d="M10 2q7 0 7 8h-7Z"/></svg><span id="look">Look</span></span>
+        <span><svg viewBox="0 0 20 24"><rect x="3" y="1.5" width="14" height="21" rx="7"/><path d="M10 6v5" stroke-width="2.5"/></svg>Zoom</span>
+      </div>
+      <div class="panel actions">
+        <button id="camera" title="Switch to orbit" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>FPS</span>
+        </button>
+        <i></i>
+        <button id="frame" title="Frame model (F frames the hovered feature)"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+        <i></i>
+        <button id="new" title="New construction (empty grid)"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 14h6m-3-3v6"/></svg>New</button>
+      </div>
+    </footer>
+    <output hidden></output>
+    <div id="error" role="alert" hidden></div>
+    <dialog aria-labelledby="help-title" closedby="any">
+      <form method="dialog"><button aria-label="Close help" title="Close (Esc)"><svg viewBox="0 0 24 24"><use href="#close"/></svg></button></form>
+      <h2 id="help-title">BoxEdit help</h2>
+      <p>Each <b>1 m × 1 m</b> texture tile is editable on its own, including partial tiles. The snap menu sets the step for dragging and placement.</p>
+      <p>Choose <b>Light Paint</b>, pick an emissive color and click a surface tile to make it self-lit. Choose <b>Erase</b> or Ctrl-click to remove emission. Light colors are saved with templates and can be undone. Schematic mode does not illuminate nearby geometry.</p>
+      <p>Toggle <b>Lit</b> next to Edit and Light Paint to progressively sample direct light from emissive surfaces with WebGPU raymarching. Turn it off for Schematic. More samples reduce noise. Texels/m controls atlas density; changes restart the bake. While starting or unavailable, Schematic remains visible. The continuous triangle-distance field uses a 1.5 mm hit tolerance, a 6 mm surface offset and at most 64 steps per ray; narrow gaps or grazing rays may appear too dark. There is ambient light but no indirect bounce. The ground remains schematic.</p>
+      <p>Drag the <b>view axes</b> in the top-right corner to rotate the camera. Click an axis without dragging to align the view.</p>
+      <p><b>Double-click</b> the ground or a face to add a 1 m cube.</p>
+      <p><b>Templates</b> saves a named copy of the whole construction in this browser. Drag a saved item onto the grid or a face. After releasing, drag its colored X, Y, Z arrows to move it, or the ring to rotate upright in 15° steps. Translation uses the Snap menu. Choose <b>Apply</b> to add editable geometry, or <b>Cancel</b> / <b>Esc</b> to discard it.</p>
+      <p>While a template is pending, camera controls remain available. Apply or cancel before editing the level, changing history, starting New, or dragging another template.</p>
+      <p><b>New</b> starts an empty grid. Undo restores the previous construction. Saved templates stay in the list.</p>
+      <p><b>Download JSON</b> (the download icon in the top toolbar) saves the committed construction, including exact polygon coordinates, editable patch groups and emissive colors. The versioned file records that one coordinate unit is 0.1 m and can also represent an empty construction. Finish an edit or apply/cancel a pending template before downloading. This is export only; loading JSON is not available yet.</p>
+      <p><b>Hover</b> to select automatically. Drag a tile to push or pull it, an edge for a 0.1 m strip, or a corner for a post. Pull a narrow wall’s end to extend it.</p>
+      <p>The pointer hides during editing and camera drags so you can keep moving past the screen edge. Release to finish or press <b>Esc</b> to cancel an edit.</p>
+      <p><b>Ctrl + click</b> to cut a rimmed opening in the highlighted tile. The cut stops at the first gap or the edge of the 1 m cell.</p>
+      <p><b>B + drag</b> a corner edge to cut (red) or fill (green) within one 1 m cube. The angle next to Snap is measured from the hovered face. At <b>0°</b>, drag a parallel plane to set the depth.</p>
+      <dl>
+        <dt>Frame hover or model</dt><dd>F</dd>
+        <dt>Look or orbit (FPS / Orbit button)</dt><dd>Right drag</dd>
+        <dt>Move in FPS (US / French)</dt><dd>WASD / ZQSD or arrow keys</dd>
+        <dt>Fly up and down (US / French)</dt><dd>E and Q / E and A</dd>
+        <dt>Fly faster</dt><dd>Shift</dd>
+        <dt>Orbit / pan</dt><dd>Alt + drag / Middle drag</dd>
+        <dt>Zoom</dt><dd>Scroll</dd>
+        <dt>Undo / redo</dt><dd>Ctrl or ⌘ + Z / add Shift</dd>
+        <dt>Cancel / deselect / close help</dt><dd>Esc</dd>
+        <dt>Toggle help</dt><dd>?</dd>
+      </dl>
+    </dialog>
+  </main>
+  <script type="module" src="editor.mjs"></script>
+</body>
+</html>
