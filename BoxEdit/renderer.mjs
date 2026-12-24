@@ -44,11 +44,45 @@ in vec2 atlasUV;
 flat in vec3 n;
 flat in vec4 glow;
 uniform vec3 eye, shadowBounds;
+uniform vec3 right, up, forward;
+uniform vec2 scale;
 uniform bool preview, lit;
-uniform sampler2D ground, wall, shadow, lightmap;
+uniform sampler2D ground, wall, shadow, lightmap, aoDepth;
 uniform highp sampler2DShadow depthMap;
 out vec4 color;
 ${lightSpace}
+
+float ambientOcclusion() {
+  const vec2 offsets[8] = vec2[8](
+    vec2(1.0, 0.0), vec2(0.707, 0.707), vec2(0.0, 1.0), vec2(-0.707, 0.707),
+    vec2(-1.0, 0.0), vec2(-0.707, -0.707), vec2(0.0, -1.0), vec2(0.707, -0.707)
+  );
+  vec2 resolution = vec2(textureSize(aoDepth, 0));
+  vec2 uv = gl_FragCoord.xy / resolution;
+  float z = 0.1 / max(1.00005 - gl_FragCoord.z, 0.000001);
+  vec3 position = vec3((uv * 2.0 - 1.0) * z / scale, z);
+  vec3 surfaceNormal = n.y == 2.0 ? vec3(0.0, 1.0, 0.0) : n;
+  vec3 normal = vec3(dot(surfaceNormal, right), dot(surfaceNormal, up), dot(surfaceNormal, forward));
+  // SSAO: units are decimetres; sample two bounded depth-buffer rings.
+  float radius = 3.0;
+  float pixelRadius = clamp(scale.x * resolution.x * 0.5 * radius / z, 1.0, 24.0);
+  float blocked = 0.0;
+  for (int i = 0; i < 12; i++) {
+    float sampleRadius = i < 8 ? 0.7 : 0.35;
+    vec2 sampleUV = uv + offsets[i < 8 ? i : (i - 8) * 2] * pixelRadius * sampleRadius / resolution;
+    float depth = texture(aoDepth, sampleUV).r;
+    if (depth < 0.99999) {
+      float sampleZ = 0.1 / max(1.00005 - depth, 0.000001);
+      vec3 samplePosition = vec3((sampleUV * 2.0 - 1.0) * sampleZ / scale, sampleZ);
+      vec3 delta = samplePosition - position;
+      float distance = length(delta);
+      if (distance > 0.0001 && distance < radius)
+        blocked += max(dot(normal, delta) - 0.02, 0.0) / distance
+          * (1.0 - smoothstep(radius * 0.35, radius, distance));
+    }
+  }
+  return 0.4 * min(0.55, blocked * 0.3);
+}
 
 float occlusion() {
   float facing = n.y - dot(n.xz, lightShear);
@@ -101,6 +135,7 @@ void main() {
     if (lit && !preview) c *= texture(lightmap, atlasUV).rgb;
     else c *= 1.0 - occlusion() * vec3(0.41, 0.36, 0.29);
   }
+  c *= 1.0 - ambientOcclusion();
   if (glow.a > 0.5) c = glow.rgb;
   if (preview) {
     if (dot(n, eye - world) <= 0.0) discard;
@@ -125,8 +160,7 @@ function program(gl, vertex, fragment) {
   return p;
 }
 
-// The floor only receives shadows. Bake projected silhouettes on edits
-// rather than filtering them again every time the camera moves.
+// Bake projected floor shadows on edits rather than on every camera move.
 function floorShadow(ctx, solid, center, size) {
   const length = size * 2.8;
   const x = center[0] - length / 2, z = center[2] - length / 2;
@@ -165,6 +199,10 @@ export async function renderer(canvas) {
     void main() {}`);
   const depthBounds = gl.getUniformLocation(depth, 'lightBounds');
   const p = program(gl, vertex, fragment);
+  const aoDepthProgram = program(gl, vertex, `#version 300 es
+    precision highp float;
+    void main() {}`);
+  gl.useProgram(p);
   const location = name => gl.getUniformLocation(p, name);
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0.929, 0.941, 0.957, 1);
@@ -215,13 +253,28 @@ export async function renderer(canvas) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.uniform1i(location('lightmap'), 4);
+  const aoFramebuffer = gl.createFramebuffer();
+  const aoDepth = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE5);
+  gl.bindTexture(gl.TEXTURE_2D, aoDepth);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.NONE);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, aoFramebuffer);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, aoDepth, 0);
+  gl.drawBuffers([gl.NONE]);
+  gl.readBuffer(gl.NONE);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.uniform1i(location('aoDepth'), 5);
   gl.activeTexture(gl.TEXTURE2);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   for (const i of [0, 1, 2, 3]) {
     gl.enableVertexAttribArray(i);
     gl.vertexAttribPointer(i, i === 3 ? 2 : i === 2 ? 4 : 3, gl.FLOAT, false, 48, i === 3 ? 40 : i * 12);
   }
-  let count, previewStart;
+  let count, previewStart, floorCount, aoWidth = 0, aoHeight = 0;
   function update(solid, center, size, elevation, preview = [], atlas) {
     const data = [];
     function fan(points, n, emission, uv) {
@@ -230,7 +283,7 @@ export async function renderer(canvas) {
         for (const j of [0, i - 1, i]) data.push(...points[j], ...n, ...color, ...(uv?.[j] ?? [0,0]));
     }
     fan([[-2000,-0.005,-2000], [2000,-0.005,-2000], [2000,-0.005,2000], [-2000,-0.005,2000]], [0,2,0]);
-    const floorCount = data.length / 12;
+    floorCount = data.length / 12;
     solid.forEach(({ points, normal, emission }, i) => fan(points, normal, emission, atlas?.charts[i].uv));
     previewStart = data.length / 12;
     for (const { points, normal, emission } of preview) fan(points, normal, emission);
@@ -248,11 +301,36 @@ export async function renderer(canvas) {
     gl.useProgram(p);
     gl.uniform4fv(location('lightBounds'), lightBounds);
     gl.uniform3fv(location('shadowBounds'), floorShadow(shadow.getContext('2d'), solid.concat(preview), center, size + elevation));
+    gl.activeTexture(gl.TEXTURE2);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, shadow);
   }
   function draw({ eye, right, up, forward, focal, width, height }, lit = false) {
+    if (canvas.width !== aoWidth || canvas.height !== aoHeight) {
+      aoWidth = canvas.width;
+      aoHeight = canvas.height;
+      gl.activeTexture(gl.TEXTURE5);
+      gl.bindTexture(gl.TEXTURE_2D, aoDepth);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, aoWidth, aoHeight, 0,
+        gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, aoFramebuffer);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE)
+        throw Error('Cannot create the ambient occlusion depth buffer.');
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
+    gl.viewport(0, 0, aoWidth, aoHeight);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, aoFramebuffer);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(aoDepthProgram);
+    gl.uniform3fv(gl.getUniformLocation(aoDepthProgram, 'eye'), eye);
+    gl.uniform3fv(gl.getUniformLocation(aoDepthProgram, 'right'), right);
+    gl.uniform3fv(gl.getUniformLocation(aoDepthProgram, 'up'), up);
+    gl.uniform3fv(gl.getUniformLocation(aoDepthProgram, 'forward'), forward);
+    gl.uniform2f(gl.getUniformLocation(aoDepthProgram, 'scale'), 2 * focal / width, 2 * focal / height);
+    gl.drawArrays(gl.TRIANGLES, 0, count);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(p);
     gl.uniform3fv(location('eye'), eye);
     gl.uniform3fv(location('right'), right);
     gl.uniform3fv(location('up'), up);
