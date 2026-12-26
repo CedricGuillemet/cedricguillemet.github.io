@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MEGADEMO - demoscene pinball</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05050d; overflow: hidden; color: #aab4e8; font: 13px/1.6 ui-monospace, Menlo, Consolas, monospace; }
+  #game { display: block; width: 100vw; height: 100vh; height: 100dvh; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #help { position: fixed; left: 24px; top: 24px; width: 236px; }
+  #help[hidden], #note[hidden] { display: none; }
+  #help h1 { font-size: 15px; margin: 0 0 12px; color: #ffb040; letter-spacing: 0; }
+  #help dl { margin: 0; display: grid; grid-template-columns: 92px 1fr; gap: 3px 12px; }
+  #help dt { color: #fff; } #help dd { margin: 0; }
+  #note { position: fixed; inset: auto 0 45% 0; margin: auto; width: fit-content; max-width: 80vw; padding: 8px 18px; background: #05050dee; border: 1px solid #ffb040; color: #ffb040; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Megademo pinball table"></canvas>
+<aside id="help">
+  <h1>MEGADEMO</h1>
+  <dl>
+    <dt>Enter</dt><dd>start, add player</dd>
+    <dt>Z / Left</dt><dd>left flipper</dd>
+    <dt>M / Right</dt><dd>right flipper</dd>
+    <dt>Space / Down</dt><dd>hold, release: plunger. Fires in video parts</dd>
+    <dt>Up, X, N</dt><dd>nudge</dd>
+    <dt>P</dt><dd>pause</dd>
+    <dt>K</dt><dd>sound on / off</dd>
+    <dt>V</dt><dd>scroll / whole table</dd>
+    <dt>C</dt><dd>CRT filter</dd>
+    <dt>F</dt><dd>full screen</dd>
+    <dt>H</dt><dd>hide this list</dd>
+  </dl>
+</aside>
+<div id="note" role="status" hidden></div>
+<script src="js/util.js"></script>
+<script src="js/font.js"></script>
+<script src="js/artdata.js"></script>
+<script src="js/table.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/dmd.js"></script>
+<script src="js/modes.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
